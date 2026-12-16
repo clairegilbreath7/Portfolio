@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claire gilbreath</title>
+<meta name="claude:search" content="Portfolio website for a New York-based graphic designer. Visitors watch the name and a collage of work animate in, then browse three case studies (an exhibition identity, a motion poster series and a record label rebrand) and an about page with contact details. Grey, acid green, black and red pages with a star cursor and a yellow eyelid blink between pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Work+Sans:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, editorial, a designer's own voice
+   IDEA: a moodboard wall that assembles itself; every page is one of her Figma boards
+   PICTURE: the layered blend-mode collage of her work, flying in from all four sides
+   COLOUR and TYPE: each page keeps its board colour; Work Sans for the name, Inria Serif for words
+   LAYOUT: 1280 boards scaled to the window, trimmed to their content, one footer band */
+:root{--u:calc(min(100vw,1280px)/1280);--bg:#efe8db;--ink:#000;--logo:#2f0a19;--star:#ff6a59;--plum:#2f0a19;--yel:#d6f04a;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#2f0a19}
+body{margin:0;background:var(--bg);color:var(--ink);transition:background .4s;min-height:100vh;display:flex;flex-direction:column;position:relative}
+main{flex:1 0 auto}
+main.sp::after{content:"";display:block;height:clamp(150px,20vw,300px)}
+body{font:17px/1.5 "Inria Serif",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:none}
+html.fine,html.fine *{cursor:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:absolute;inset:0 0 auto 0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:calc(23*var(--u)) max(16px,calc(78*var(--u))) 0;max-width:1280px;margin:0 auto;font-weight:700;font-size:max(15px,calc(22.6*var(--u)));line-height:1.2}
+.hd .l{padding-top:calc(34*var(--u))}
+.hd .r{justify-self:end;display:flex;flex-direction:column;padding-top:calc(34*var(--u))}
+.hd a{text-decoration:none;color:var(--ink);position:relative;display:inline-block;padding:2px 0}
+.hd a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.hd a:hover::after,.hd a.on::after{transform:scaleX(1)}
+.hd a:not(.logo){text-transform:uppercase;letter-spacing:.02em}
+.logo{text-transform:none!important;font:600 max(46px,calc(82.2*var(--u)))/1 "Work Sans",sans-serif;letter-spacing:-.15em;color:var(--logo)!important;padding-right:.15em!important;white-space:nowrap}
+.logo::after{display:none}
+.logo span{display:inline-block}
+a:focus-visible{outline:2px dashed currentColor;outline-offset:4px}
+@media(max-width:700px){.hd{position:relative;padding-top:14px;padding-bottom:10px}.hd .l,.hd .r{padding-top:16px}}
+</style>
+<header class="hd" id="hd"></header>
+
+<style>
+main{position:relative;transform-origin:50% 50%}
+.stage{position:relative;width:min(100vw,1280px);margin:0 auto;height:calc(var(--h)*var(--u))}
+.stage>*{position:absolute}
+.pc img,.pc .fill{width:100%;height:100%;object-fit:cover}
+.lbl{font:italic 300 calc(48*var(--u))/1 "Inria Serif",serif;letter-spacing:-.07em;white-space:nowrap;margin:0}
+.ttl{font:italic 700 calc(100*var(--u))/1.003 "Inria Serif",serif;letter-spacing:-.07em;margin:0;text-wrap:balance}
+.desc{font-size:calc(15*var(--u));line-height:1.25;letter-spacing:-.01em;margin:0}
+.desc p{margin:0 0 1.25em}
+.stage .mx{font-size:calc(22.24*var(--u));line-height:1.05}
+.ttl.sm{font-size:calc(64*var(--u));text-align:center}
+@media(max-width:700px){.stage.hero{margin-top:calc(-110*var(--u))}.stage .lbl{font-size:max(15px,calc(48*var(--u)))}.ttl{font-size:max(30px,calc(100*var(--u)))}.ttl.sm{font-size:max(24px,calc(64*var(--u)))}}
+.lk{max-width:1160px;margin:0 auto;padding:clamp(36px,6vw,80px) max(20px,5vw) clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:36px 72px;color:var(--lc)}
+.lk .tag{grid-column:1/-1;font:italic 700 clamp(28px,3.6vw,46px)/1.08 "Inria Serif",serif;letter-spacing:-.03em;color:var(--la);margin:0;max-width:24ch;text-wrap:balance}
+.lk .rule{grid-column:1/-1;height:2px;background:currentColor;margin:-8px 0 -12px}
+.lk dl{margin:0;display:grid;gap:18px;align-content:start}
+.lk dt{font:italic 300 16px/1.2 "Inria Serif",serif;opacity:.8}
+.lk dd{margin:2px 0 0;font-size:19px;font-weight:700;line-height:1.3}
+
+.lk .tx p{margin:0 0 1em;font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:62ch}
+.lk .tx p:first-child{font-weight:700}
+@media(max-width:760px){.lk{grid-template-columns:1fr;gap:28px}}
+.word{font:700 calc(100*var(--u))/1.003 "Work Sans",sans-serif;letter-spacing:-.07em;color:#7b9da4;margin:0;white-space:nowrap}
+.bio{max-width:calc(650*var(--u) + 40px);margin:0 auto 0 calc(176*var(--u));padding:clamp(48px,calc(110*var(--u)),110px) 20px 0;font-size:max(17px,calc(24*var(--u)));line-height:1.3;color:var(--plum)}
+.bio b{font-style:italic}
+@media(max-width:700px){.bio{margin:0;padding:44px 20px 0}}
+.pc{transition:filter .3s}
+.crt{animation:flick 4s infinite steps(1)}
+.crt::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);pointer-events:none}
+@keyframes flick{0%,100%{filter:none}47%{filter:brightness(1.4) hue-rotate(-20deg)}48%{filter:none}71%{filter:contrast(1.6)}72%{filter:none}}
+.pulse{overflow:hidden;background:#000}.pulse img{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.pp{background:#000;overflow:hidden;font-family:"Pinyon Script",cursive;color:#f6a9b4}
+.pp span{position:absolute;white-space:nowrap;font-size:calc(var(--k)*96*var(--u));line-height:1;opacity:0;animation:pp 6s infinite}
+@keyframes pp{0%{opacity:0;transform:translateY(20%)}12%,60%{opacity:1;transform:none}75%,100%{opacity:0}}
+.tile{display:block;text-decoration:none}
+.hz{transition:transform .35s cubic-bezier(.2,.9,.25,1)}.hz:hover{transform:scale(1.07);z-index:10}
+.vd{overflow:hidden;background:#000}.vd video{width:100%;height:100%;object-fit:cover;display:block}
+.mute{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 11px;border:0;border-radius:99px;background:rgba(10,10,10,.72);color:#fff;font:700 14px/1 "Work Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;backdrop-filter:blur(6px);transition:transform .2s,background .2s}
+.mute:hover{transform:scale(1.06);background:#000}.mute svg{width:20px;height:20px}
+.mute:focus-visible{outline:2px solid #d6f04a;outline-offset:3px}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.ft{background:var(--plum);color:var(--fc,#d6f04a);padding:56px max(20px,5vw) 36px;transition:color .4s}
+.ft .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:end}
+.ft .wm{font:600 64px/1 "Work Sans",sans-serif;letter-spacing:-.15em;padding-right:.15em}
+.ft nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:700;font-size:19px}
+.ft nav a{text-decoration:none}.ft nav a:hover{text-decoration:underline}
+.ft .ct{text-align:right;font-size:16px;line-height:1.5}
+.ft .ct a{text-decoration:none}
+.ft .cr{grid-column:1/-1;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);padding-top:18px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.ft .in{grid-template-columns:1fr}.ft .ct{text-align:left}}
+</style>
+<footer class="ft" id="ft"></footer>
+
+<style>
+#blink{position:fixed;inset:0;z-index:90;pointer-events:none}
+#blink i{position:absolute;left:0;right:0;height:51vh;background:var(--yel)}
+#blink .t{top:0;transform:translateY(-102%)}
+#blink .b{bottom:0;transform:translateY(102%)}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:100;pointer-events:none;opacity:0;transition:opacity .2s}
+#cur svg{width:100%;height:100%;overflow:visible;transition:transform .25s}
+#cur.big svg{transform:scale(1.7) rotate(36deg)}
+#cur .f{fill:var(--star);transition:fill .4s}
+html.fine #cur{opacity:1}
+</style>
+<div id="blink" aria-hidden="true"><i class="t"></i><i class="b"></i></div>
+<div id="cur" aria-hidden="true"><svg viewBox="-50 -50 100 100"><polygon class="s" fill="#4e2d00" transform="translate(5 6)"/><polygon class="f"/></svg></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const STAR=(()=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?19:48;p.push((r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1))}return p.join(' ')})();
+document.querySelectorAll('#cur polygon').forEach(p=>p.setAttribute('points',STAR));
+const starSvg=(c1,c2)=>`<svg viewBox="-55 -55 110 110" width="100%" height="100%" style="overflow:visible"><polygon points="${STAR}" fill="${c2}" transform="translate(-7 9)"/><polygon points="${STAR}" fill="${c1}"/></svg>`;
+
+/* page themes: background, ink, wordmark, star cursor, footer accent */
+/* ---------- more projects: data only ---------- */
+const XP={
+ 'all-the-things-she-said':{name:'All The Things She Said',kind:'work',card:'at/card',hero:'at/running-white.gif',line:'A club-night lyric video where the type is the one dancing.',
+  t:{bg:'#0d0d0d',ink:'#fff',logo:'#f4f1ea',star:'#e1261c',fc:'#3b4cff'},c:'#f4f1ea',a:'#3b4cff',title:'All The Things She Said',
+  tag:'You texted your situationship. They never answered. It’s Friday, and you’re going to the club where they “totally won’t be.”',
+  meta:[['Project','Type Tempo: All The Things She Said'],['Role','Motion designer and art director'],['What I made','A kinetic typography lyric video in After Effects, 2026']],
+  p:['A club-inspired lyric video for Harrison’s “All The Things She Said” that captures the rush of being out at night, when everything feels amplified: drunk, euphoric, and maybe about to run into someone.',
+     'Saturated red and electric blue, pulsing type, digital glow and soft blur recreate the slightly cinematic feeling of a packed dance floor, with a quiet nod to the tension of <i>Heated Rivalry</i>.',
+     'Typography is the main performer. The lyrics stretch, flicker and vibrate in sync with the beat, mirroring the rhythm of bodies in motion.'],
+  vtop:1,vid:['The film','attss',1],
+  sec:[['Moments',['at/all.gif','at/running-red.gif','at/believe.gif','at/enough.gif'],1],['Frame stills',['at/s1','at/s2','at/s3','at/s4','at/s5','at/s6'],3],['Artboards',['at/ab/01','at/ab/02','at/ab/03','at/ab/04','at/ab/05','at/ab/06','at/ab/07','at/ab/08','at/ab/09','at/ab/10','at/ab/11','at/ab/12','at/ab/13','at/ab/14','at/ab/15','at/ab/16','at/ab/17','at/ab/18','at/ab/19','at/ab/20','at/ab/21','at/ab/22','at/ab/23','at/ab/24'],5]]},
+ 'the-loneliest-generation':{name:'The Loneliest Generation',kind:'work',card:'lg/01',hero:'lg/hero',line:'A book and two websites of data and poetry on loneliness.',
+  t:{bg:'#0f4b4e',ink:'#f3e9dc',logo:'#f3e9dc',star:'#e2563f',fc:'#e2563f'},c:'#f3e9dc',a:'#ff8a6e',title:'The Loneliest Generation',
+  tag:'Take your AirPods out. Someone on the train might change your life.',
+  meta:[['Project','The Loneliest Generation'],['Role','Editor, designer and developer'],['What I made','A 36-page printed book, a scrolling website and a 3D gallery site, coded by hand']],
+  p:['A collection of data and poetry on loneliness, dedicated to Gen Z. It pairs research on who is lonely and why (religious “nones,” the loneliest states, walkable cities, the surgeon general’s warning) with personal essays and poems about connection.',
+     'The book treats data as art: loneliness rates become an oil painting, and every spread mixes statistics with first-person stories, like a conversation on the AirTrain or a boiling-water tap that killed the ritual of making tea.',
+     'I carried it onto the web twice: a long scrolling site whose background slowly turns from teal to deep red, and a rotating 3D ring of photos that opens each story when you hover over it.'],
+  flip:{label:'Book',dir:'lg',n:35},
+  links:[['See the scrolling site','https://codepen.io/Clairegilb/live/JobKMPz'],['See the 3D gallery site','https://codepen.io/Clairegilb/live/GgNqwQV']]},
+ 'frank-regan':{name:'Frank Regan: Portals',kind:'work',card:'fr/hero',line:'Logo, website and catalog for an 85-year-old painter’s first show.',
+  t:{bg:'#141210',ink:'#f2ede4',logo:'#f2ede4',star:'#e98a3c',fc:'#e98a3c'},c:'#f2ede4',a:'#e98a3c',title:'Frank Regan',
+  tag:'180 paintings thumbtacked to the walls of a Greenpoint apartment. Nobody had ever seen them.',
+  meta:[['Project','Portals: the paintings of Frank Regan'],['Role','Curator, art director and designer'],['What I made','Logo, website, exhibition catalog, posters and a memorial slideshow']],
+  p:['I met Frank Regan, an 85-year-old artist, on my friend’s stoop in Greenpoint. In his apartment I couldn’t stop looking at the painted canvas rolls on the walls. We counted 180.',
+     'With no gallery experience, I emailed and called galleries until Urbane Arts Society said yes. Together with my friend Charlie, we chose 20 paintings for <i>Portals</i>, and I art directed everything around it: the logo, the website, the catalog and the posters.',
+     'It was Frank’s final outing before he passed in October. The catalog and site keep his work, and the way he talked about it, in the world.'],
+  sec:[['The opening at Urbane Arts Society',['fr/show1']],['',['fr/show2','fr/show3'],1],['',['fr/show4','fr/show5'],1]],
+  flip:{label:'Catalog',dir:'fr',n:28},vid:['In memory','frank-clip'],
+  links:[['See the Frank Regan site','https://clairegilbreath7.github.io/FrankReganArt/']]},
+ koji:{name:'Koji',kind:'work',card:'koji/06',line:'A social and events app connecting queer people across generations.',
+  t:{bg:'#4b2c02',ink:'#fff',logo:'#f6efe2',star:'#8be36a',fc:'#8be36a'},c:'#f6efe2',a:'#8be36a',title:'Koji',
+  tag:'A 28-year-old looking for a mentor. A 60-year-old couple looking for someone to show them the new bagel spots.',
+  meta:[['Project','Koji'],['Role','UX researcher and product designer'],['What I made','Market research, community surveys, user flows, wireframes, a style tile and app screens']],
+  p:['The brief: build an app that benefits a community and doesn’t exist yet. I designed Koji, a social and events app that connects queer people across generations.',
+     'I researched the market, surveyed the New York queer community and turned their answers into user flows. People wanted three things: video stories from queer elders, profiles to match with, and events nearby, all so they could feel more connected and less lonely.',
+     'The style tile leans on rounded edges, hand-drawn marks and flash photography, and the screens put real faces and plans first: a knitting night on Nassau Ave, a chat about Greenpoint Bagel Co.'],
+  sec:[['Interviews',['koji/02']],['Style tile',['koji/03']],['Design test',['koji/04','koji/05']]]},
+ bumbershoot:{name:'Bumbershoot',kind:'work',card:'bs/05',line:'A generative logo for Seattle’s arts and music festival.',
+  t:{bg:'#000',ink:'#fff',logo:'#f4f1ea',star:'#8fd3ff',fc:'#b7ff00'},c:'#f4f1ea',a:'#b7ff00',title:'Bumbershoot',
+  tag:'A festival named for an umbrella, in the rainiest city in America. The logo should rain.',
+  meta:[['Project','Bumbershoot generative logo redesign'],['Role','Brand designer and creative coder'],['What I made','Research, a coded generative logo, lockups, type and color system']],
+  p:['Bumbershoot started as Festival ’71 and took its name, old slang for umbrella, in 1973. I went back to its 70s posters and rainbow umbrellas to find what was worth keeping.',
+     'The new mark is a B built from raindrops. It’s generative: the drops shift and fall into a new arrangement each time, so the logo is never quite the same twice, like weather.',
+     'It locks up with a festival wordmark in Major Mono Display, in acid lime, sky blue and black, and can stand alone anywhere from a wristband to an Instagram profile.'],
+  sec:[['Where it started',['bs/02']],['Exploring',['bs/03','bs/04'],1],['The system',['bs/06']],['In the wild',['bs/07']]],
+  links:[['Play with the generative logo','https://claireolivia.vercel.app/GenerativeLogo/index.html']]},
+ 'chez-emmeline':{name:'Chez Emmeline',kind:'work',card:'ce/card',hero:'ce/l4',line:'A hand-drawn logotype for a French bakery in New York.',
+  t:{bg:'#e2dc3c',ink:'#2a1210',logo:'#2a1210',star:'#a3221f',fc:'#e2dc3c'},c:'#2a1210',a:'#a3221f',title:'Chez Emmeline',
+  tag:'A slice of Paris in New York, signed in the chef’s own hand.',
+  meta:[['Project','Chez Emmeline, French pastries and sweets'],['Role','Designer and illustrator'],['What I made','Logotype, illustrations, a magazine ad, an online menu, a business card and an app icon']],
+  p:['Chez Emmeline is a concept bakery where old French customs meet a modern, playful kitchen. I wanted the name to look like the chef had signed it on a chalkboard.',
+     'I filled sketchbook pages with studies, tested capitals, scripts and serifs, then drew a loose, slightly wobbly logotype. Mustard yellow and deep red, a running chef and a croissant carry it from a full-page ad to the online menu.'],
+  sec:[['Process',['ce/l2','ce/l3']],['In use',['ce/01','ce/02']]]},
+ songbird:{name:'Songbird Lyric Book',kind:'work',card:'sb/card',line:'A typographic meditation on longing and letting go.',
+  t:{bg:'#efe8db',ink:'#000',logo:'#2f0a19',star:'#ff6a59',fc:'#efe8db'},c:'#2f0a19',a:'#2f0a19',title:'Songbird',
+  tag:'Waiting by the window: a typographic meditation on longing and letting go.',
+  meta:[['Project','Songbird lyric book'],['Role','Designer and typographer'],['What I made','A printed lyric book set from Elizabeth Moen’s “Songbird” (2022)']],
+  p:['I took the lyrics of Elizabeth Moen’s “Songbird” and let the type act them out. Words drift apart when the song longs for someone, letters lift like wings, and “heart” scatters across the page.',
+     'Script, serif and typewriter faces share each spread, with a lot of quiet white space so the book reads like a held breath. Inspired by the work of Laura Nichols.'],
+  sec:[['',['sb/01','sb/06'],1],['The spreads',['sb/02','sb/03','sb/04','sb/05']]]},
+ archival:{name:'Archival',kind:'work',card:'ar/06',line:'A web archive of Hilary Duff’s music videos.',
+  t:{bg:'#2c25d9',ink:'#fff',logo:'#fff',star:'#ff3bd8',fc:'#ff3bd8'},c:'#fff',a:'#ff3bd8',title:'Archival',
+  tag:'So yesterday, then forever. Every Hilary Duff video, 2003 to 2015, in one place.',
+  meta:[['Project','Archival'],['Role','Web designer'],['What I made','Site concept and five rounds of homepage design']],
+  p:['A website that archives Hilary Duff’s music videos by year, from “So Yesterday” and “Come Clean” in 2003 to “Sparks” in 2015.',
+     'I pushed the homepage through five directions, from a Y2K list of underlined links to blurred butterflies and electric blue, before landing on a quiet editorial cover: one close-up, a thin serif ARCHIVAL, and a film strip of every video along the bottom.'],
+  sec:[['Process',['ar/01','ar/02','ar/03'],3],['',['ar/04','ar/05'],1]]},
+ gorgie:{name:'Gorgie',kind:'personal',card:'gg/cans',line:'An energy drink logo and can redesign, wrapped in moiré silk.',
+  t:{bg:'#7d0b10',ink:'#fff',logo:'#fff',star:'#f3b2b8',fc:'#f3b2b8'},c:'#fff',a:'#f3b2b8',title:'Gorgie',
+  tag:'An energy drink that tastes like a cherry cola should look like moiré silk.',
+  meta:[['Project','Gorgie rebrand'],['Role','Brand and packaging designer'],['What I made','Logo refinement and two can designs: Cherry Cola and Strawberry Swirl']],
+  p:['A personal redesign of Gorgie, the sparkling energy drink. The original cans are flat, friendly color; I wanted them to feel as luxurious as the name.',
+     'I found the answer in antique moiré ribbon and iridescent silk, then wrapped each flavor in its own fabric, with the wordmark running tall up the can.'],
+  sec:[['The original',['gg/original','gg/back'],1],['Inspiration',['gg/moire','gg/silk'],1],['Flavors',['gg/cherry','gg/strawberry'],1]]},
+ knitting:{name:'Knitting',kind:'personal',card:'knit/05',line:'My hand-knit line: mohair, silk and a lot of subway rides.',
+  t:{bg:'#000',ink:'#fff',logo:'#fff',star:'#a9b8ff',fc:'#a9b8ff'},c:'#fff',a:'#a9b8ff',title:'Final Knit Line',
+  tag:'Knit on the subway, on planes, and at the office. Mohair gets everywhere.',
+  meta:[['Project','Final Knit Line'],['Role','Designer and knitter'],['Yarn','Lana Gatto, 75% mohair, 25% silk']],
+  p:['A small line of hand-knit pieces, sketched first as “Donna Lynn Knits” and narrowed down to three: a sheer pink off-the-shoulder top with ribbon ties, a mauve shell and a cream knit.',
+     'Gauge swatch: a size 8 (5 mm), 16-inch circular needle, 5.5 stitches per inch, 210 stitches cast on.'],
+  sec:[['Sketches',['knit/02','knit/03'],1],['Moodboard',['knit/04']],['In progress',['knit/06','knit/07']]]},
+ sewing:{name:'Sewing',kind:'personal',card:'sew/02',line:'An Anne Klein skirt, taken apart and remade in wool.',
+  t:{bg:'#522226',ink:'#fff',logo:'#fff',star:'#c4e2ea',fc:'#c4e2ea'},c:'#fff',a:'#c4e2ea',title:'Final Skirt',
+  tag:'A thrifted skirt, picked apart seam by seam and rebuilt as my own.',
+  meta:[['Project','Final Skirt'],['Role','Designer, pattern maker and sewist'],['What I made','A pattern drafted from a vintage skirt, a muslin and the final skirt in black wool']],
+  p:['I found an old Anne Klein skirt on Depop and took it apart piece by piece, using it to draft my own pattern for a high yoke and a handkerchief hem that falls into points.',
+     'I cut and fitted a muslin first, fixed what didn’t sit right, then recreated the skirt in a black wool.'],
+  sec:[['Drawing the pattern',['sew/03','sew/04'],1],['The muslin',['sew/05']],['Finished: muslin and wool',['sew/06'],2]]},
+ buttons:{name:'Gift Buttons',kind:'personal',card:'bt/02',line:'Custom award buttons for the people I love.',
+  t:{bg:'#f3d9e4',ink:'#2f0a19',logo:'#2f0a19',star:'#c8102e',fc:'#f3d9e4'},c:'#2f0a19',a:'#c8102e',title:'Gift Buttons',
+  tag:'#1 girlfriend. Most philosophical. Engineer chic. Everyone gets an award.',
+  meta:[['Project','Gift buttons'],['Role','Designer'],['What I made','Personalized award buttons, designed and hand-pressed']],
+  p:['Little awards for friends and family, each one an inside joke: “#1 sweetheart,” “analog enthusiast,” “most forgetful,” “return to sender.” Designed as print-ready sheets and pressed into real buttons.'],
+  sec:[['The sheets',['bt/01','bt/02'],1],['At the press',['bt/03'],2],['Worn',['bt/05','bt/06'],1]]},
+ branding:{name:'Personal Branding',kind:'personal',card:'br/01',line:'A hand-drawn logotype for me.',
+  t:{bg:'#efe8db',ink:'#000',logo:'#2f0a19',star:'#ff6a59',fc:'#efe8db'},c:'#2f0a19',a:'#0000ff',title:'Personal Branding',
+  tag:'New York City designer with a love of all things beautiful. Let’s watch a movie together and play on Adobe.',
+  meta:[['Project','Claire Gilbreath'],['Role','Designer'],['What I made','A drawn logotype and calling card']],
+  p:['A tall, hairline logotype drawn letter by letter, with a curl in the G, set over a typewriter line for the details.'],
+  sec:[['',['br/01']]]}
+};
+const T={
+ home:{bg:'#efe8db',ink:'#000',logo:'#2f0a19',star:'#ff6a59',fc:'#efe8db'},
+ work:{bg:'#2f0a19',ink:'#fff',logo:'#fff',star:'#d6f04a',fc:'#d6f04a'},
+ about:{bg:'#efe8db',ink:'#000',logo:'#2f0a19',star:'#2dcd10',fc:'#efe8db'},
+ 'southern-fruit':{bg:'#f08630',ink:'#000',logo:'#2a1210',star:'#4b1d6b',fc:'#f08630'},
+ matrixarchy:{bg:'#2dcd10',ink:'#000',logo:'#000',star:'#0000ff',fc:'#2dcd10'},
+ 'beauty-meditation':{bg:'#0a0a0a',ink:'#fff',logo:'#d9d9d9',star:'#fbbdbe',fc:'#fbbdbe'},
+ 'record-label':{bg:'#f92d32',ink:'#000',logo:'#d9d9d9',star:'#d6f04a',fc:'#d6f04a'},
+ ...Object.fromEntries(Object.entries(XP).map(([k,v])=>[k,v.t]))
+};
+const NAMES={'southern-fruit':'Southern Fruit',matrixarchy:'Matrixarchy','beauty-meditation':'Beauty Meditation','record-label':'Record Label Identity',...Object.fromEntries(Object.entries(XP).map(([k,v])=>[k,v.name]))};
+const PROJ=['southern-fruit','matrixarchy','beauty-meditation','record-label',...Object.keys(XP)];
+
+const I=(src,x,y,w,h,o={})=>({t:'i',src,x,y,w,h,...o});
+const X=(html,x,y,w,cls,o={})=>({t:'t',html,x,y,w,cls,...o});
+const H=(html,x,y,w,h,o={})=>({t:'h',html,x,y,w,h,...o});
+const box=it=>`left:calc(${it.x}*var(--u));top:calc(${it.y}*var(--u));width:calc(${it.w}*var(--u));${it.h?`height:calc(${it.h}*var(--u));`:''}`;
+function stage(items,pad=90,y0=0,cls=''){
+ items=items.map(i=>({...i,y:i.y-y0}));
+ const hgt=Math.max(...items.map(i=>i.y+(i.h||60)))+pad;
+ return `<div class="stage ${cls}" style="--h:${hgt}">`+items.map(it=>{
+  const st=box(it)+(it.b?`mix-blend-mode:${it.b};`:'')+(it.r?`transform:rotate(${it.r}deg);`:'')+(it.c?`color:${it.c};`:'');
+  const da=it.d?` data-d="${it.d}"`:'';
+  if(it.t==='i')return `<div class="pc ${it.k||''}" style="${st}"${da}><img src="img/${it.src}.webp" alt="${it.alt||''}" loading="${it.y>1400?'lazy':'eager'}" ${it.in?`style="${it.in}"`:''}></div>`;
+  if(it.t==='t')return `<div class="${it.cls} pc" style="${st}"${da}>${it.html}</div>`;
+  return `<div class="pc ${it.k||''}" style="${st}"${da}>${it.html}</div>`;
+ }).join('')+`</div>`;
+}
+const SPK='<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>';
+const vid=(name,poster,cls='',snd=true)=>`<div class="vd fill ${cls}" style="position:absolute;inset:0"><video muted loop playsinline autoplay preload="auto" poster="videos/${name}.jpg"><source src="videos/${name}.mp4" type="video/mp4"></video>${snd?'':'<!--'}<button class="mute" type="button" aria-pressed="false" aria-label="Unmute video"><svg viewBox="0 0 24 24">${SPK}<path class="x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"/></svg><span>Sound off</span></button>${snd?'':'-->'}</div>`;
+const gif=(name,still)=>`<img class="fill" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="media/${name}.gif" alt="" onerror="this.onerror=null;this.src='img/${still}.webp'">`;
+const pretty=(k)=>`<div class="pp fill" style="--k:${k};position:absolute;inset:0">${[['pretty',38,6],['pretty',6,22],['be',30,38],['pretty',30,50],['pretty',-6,72]].map((w,i)=>`<span style="left:${w[1]}%;top:${w[2]}%;animation-delay:${i*.55}s">${w[0]}</span>`).join('')}</div>`;
+
+const lock=(o)=>`<section class="lk" style="--lc:${o.c};--la:${o.a}"><p class="tag">${o.tag}</p><div class="rule"></div><dl>${o.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl><div class="tx">${o.p.map(p=>`<p>${p}</p>`).join('')}</div></section>`;
+/* ---------- pages ---------- */
+const P={};
+P.home=()=>{
+ const pieces=[
+  X('motion',853,311,336,'word',{d:'r',h:106}),X('experimental',515,803,625,'word',{d:'l',h:106}),X('identity',636,558,402,'word',{d:'b',h:106}),X('graphic',246,452,397,'word',{d:'l',h:106}),
+  I('70-486',1038,275,162,182,{b:'color'}),I('70-487',993,493,213,156,{b:'color'}),I('70-488',126,157,313,308,{b:'color'}),I('70-489',874,306,229,341,{b:'color'}),
+  I('70-490',124,449,104,327,{b:'color'}),I('70-491',223,399,198,153,{b:'color'}),I('70-492',369,151,241,256,{b:'color'}),I('70-493',126,523,285,219,{b:'color'}),
+  I('70-494',934,159,220,156,{b:'color'}),I('70-495',702,442,225,310,{b:'color'}),I('70-497',1058,275,163,183,{b:'difference'}),I('70-498',1015,516,215,157,{b:'difference'}),
+  I('70-499',65,145,223,308,{b:'hard-light'}),I('70-500',389,609,228,120,{b:'plus-lighter'}),I('70-501',1117,341,104,327,{b:'hard-light'}),I('70-502',131,421,197,152,{b:'hard-light'}),
+  I('70-503',580,580,243,158,{b:'exclusion'}),I('70-504',296,128,242,256,{b:'difference'}),I('70-505',1028,586,159,150,{b:'hard-light'}),I('70-507',1081,201,136,69),
+  H(starSvg('#ff6a59','#4e2d00'),626,592,126,124,{d:'s',k:'star'}),
+  I('70-516',774,254,201,300,{d:'p',alt:'Portrait of Claire'})
+ ];
+ return `<section class="home">${stage(pieces,20)}<p class="bio">I am a <b>New York-based designer</b> interested in people, culture, and the worlds we build around ourselves. Moving between Texas, Seattle, and New York has shaped the way I see design as an expression of identity, community, and place. My work draws from photography, film, storytelling, and visual culture, exploring the intersection of design, art, and everyday life. I am especially interested in creating thoughtful identities and visual experiences that bring a personality, story, or idea to life.</p></section>`;
+};
+
+P.work=()=>{
+ const cards=[
+  ['southern-fruit','#f08630','#2a1210','sf-covers','Four zines, buttons, stash boxes and a website on what Southern culture and queer life have in common.'],
+  ['matrixarchy','#2dcd10','#0000ff','m-585','Exhibition identity, art book, billboards, merch and social for a show on 1990s Cyberfeminism.'],
+  ['beauty-meditation','#0a0a0a','#fbbdbe','beauty-card','Three After Effects motion posters on the contrast between pretty and ugly, projected in public.'],
+  ['record-label','#f92d32','#d6f04a','r-380','A 1960s Paramount record label reimagined for a modern audience: identity, campaign and merch.'],
+  ...Object.entries(XP).filter(([,v])=>v.kind==='work').map(([k,v])=>[k,'','',v.card,v.line])
+ ];
+ const pers=Object.entries(XP).filter(([,v])=>v.kind==='personal').map(([k,v])=>[k,'','',v.card,v.line]);
+ const tile=c=>`<a class="tile" href="#${c[0]}"><div class="im"><img src="img/${c[3].includes('/')?'p/'+c[3]:c[3]}.webp" alt="" loading="lazy"></div><div class="tx"><h2>${NAMES[c[0]]}</h2><p>${c[4]}</p></div></a>`;
+ return `<style>
+.wk{max-width:1180px;margin:0 auto;padding:calc(170*var(--u)) max(20px,4vw) 90px;border-bottom:1px solid rgba(255,255,255,.18)}
+.wk h1{font:italic 700 clamp(48px,7.8vw,100px)/1 "Inria Serif",serif;letter-spacing:-.07em;color:#fff;margin:0 0 40px;text-align:center}
+.wk .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.wk .tile{color:#fff;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.wk .tile:hover{transform:translateY(-10px)}
+.wk .tile .im{aspect-ratio:4/3;overflow:hidden}.wk .tile img{width:100%;height:100%;object-fit:cover}
+.wk .tile .tx{padding:16px 0 0}
+.wk .tile h2{font:italic 700 26px/1.05 "Inria Serif",serif;letter-spacing:-.04em;margin:0 0 8px}
+.wk .tile p{margin:0;font-size:16px;line-height:1.4}
+@media(max-width:700px){.wk{padding-top:20px}}
+.wk h3{font:italic 700 clamp(34px,4.6vw,56px)/1 "Inria Serif",serif;letter-spacing:-.06em;color:#fff;margin:clamp(80px,10vw,140px) 0 12px;text-align:center}
+.wk .sub{text-align:center;margin:0 0 36px;font-size:17px;color:var(--plum)}
+</style><section class="wk"><h1>Work</h1><div class="g">${cards.map(tile).join('')}</div><h3>Personal</h3><p class="sub">Things I make for the love of it.</p><div class="g">${pers.map(tile).join('')}</div></section>`;
+};
+
+const SPREADS=[[null,585],[595,594],[597,596],[598,599],[603,602],[605,604],[607,606],[609,608],[611,610],[613,612],[623,624],[601,600],[615,614],[616,null]];
+const FLIPCSS=`<style>
+.bv{max-width:1000px;margin:0 auto;user-select:none;outline:none}
+.bv .sp{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:var(--ar,1.55);perspective:2600px}
+.bv .pg{position:relative;overflow:hidden;background:#111;box-shadow:0 26px 40px -24px rgba(0,0,0,.55)}
+.bv .pg.e{background:none!important;box-shadow:none}
+.bv img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.bv .tn img{mix-blend-mode:multiply}
+.bv .pL::after,.bv .pR::after,.bv .fa::after,.bv .ba::after{content:"";position:absolute;inset:0;pointer-events:none}
+.bv .pL::after,.bv .ba::after{background:linear-gradient(90deg,transparent 80%,rgba(0,0,0,.28))}
+.bv .pR::after,.bv .fa::after{background:linear-gradient(270deg,transparent 80%,rgba(0,0,0,.28))}
+.bv .pg.e::after{display:none}
+.bv .leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;display:none;z-index:3}
+.bv .leaf.r{left:50%;transform-origin:0 50%}.bv .leaf.l{left:0;transform-origin:100% 50%}
+.bv .fa,.bv .ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#111}
+.bv .ba{transform:rotateY(180deg)}
+.bv .hit{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:4}.bv .hit button{background:none;border:0}
+.bv .ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;font:700 16px "Work Sans",sans-serif}
+.bv .ctl button{min-width:48px;min-height:48px;border:0;background:none;color:inherit;font:700 28px/1 "Work Sans",sans-serif;transition:transform .2s}.bv .ctl button:not(:disabled):hover{transform:translateX(var(--nx,0))}.bv .ctl button[data-b="-1"]{--nx:-4px}.bv .ctl button[data-b="1"]{--nx:4px}
+.bv .ctl button:disabled{opacity:.3}
+.bv.nt .th{display:none}
+.bv .th{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 6px}
+.bv .th button{flex:none;display:grid;grid-template-columns:30px 30px;height:40px;padding:0;border:2px solid transparent;background:none;opacity:.65;transition:opacity .2s,transform .2s}
+.bv .th button:hover{opacity:1;transform:translateY(-3px)}
+.bv .th button.on{border-color:currentColor;opacity:1}
+.bv .th img{width:30px;height:36px;object-fit:cover}.bv .th i{display:block}
+.bv button:focus-visible{outline:2px dashed currentColor;outline-offset:3px}
+</style>`;
+function flipMarkup(id,label,cls=''){return `<div class="bv ${cls}" id="${id}" tabindex="0" aria-label="${label}. Use the arrow keys or click a page to turn it."><div class="sp"><div class="pg pL"></div><div class="pg pR"></div><div class="leaf"></div><div class="hit"><button type="button" aria-label="Previous page" data-b="-1"></button><button type="button" aria-label="Next page" data-b="1"></button></div></div><div class="ctl"><button type="button" data-b="-1" aria-label="Previous page">←</button><span class="ct" aria-live="polite"></span><button type="button" data-b="1" aria-label="Next page">→</button></div><div class="th" role="tablist" aria-label="Pages"></div></div>`}
+function mountFlip(v,spreads,src,tint){
+ if(!v)return;
+ const L=v.querySelector('.pL'),Rp=v.querySelector('.pR'),leaf=v.querySelector('.leaf'),N=spreads.length;let i=0,busy=false;
+ const img=n=>n?`<img src="${src(n)}" alt="Book page" draggable="false">`:'';
+ const put=(el,n)=>{el.innerHTML=img(n);el.classList.toggle('e',!n);const t=n&&tint&&tint(n);el.classList.toggle('tn',!!t);el.style.background=t||''};
+ v.querySelector('.th').innerHTML=spreads.map((sp,k)=>`<button type="button" role="tab" data-to="${k}" aria-label="${k===0?'Cover':k===N-1?'Back cover':'Spread '+k}">${sp.map(n=>n?`<img src="${src(n)}" alt="" loading="lazy">`:'<i></i>').join('')}</button>`).join('');
+ const first=spreads.flat().find(Boolean),probe=new Image();probe.onload=()=>v.style.setProperty('--ar',(2*probe.naturalWidth/probe.naturalHeight).toFixed(3));probe.src=src(first);
+ const paint=()=>{const sp=spreads[i];put(L,sp[0]);put(Rp,sp[1]);
+  v.querySelector('.ct').textContent=i===0?'Cover':i===N-1?'Back cover':`Spread ${i} of ${N-2}`;
+  const c=v.querySelectorAll('.ctl button');c[0].disabled=i===0;c[1].disabled=i===N-1;
+  v.querySelectorAll('.th button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+  [spreads[i+1],spreads[i-1]].forEach(s2=>s2&&s2.forEach(n=>{if(n)new Image().src=src(n)}))};
+ async function to(n){
+  if(busy||n<0||n>=N||n===i)return;const d=n>i?1:-1,a=spreads[i],b=spreads[n];
+  if(RM){i=n;paint();return}
+  busy=true;leaf.className='leaf '+(d>0?'r':'l');
+  const fN=d>0?a[1]:a[0],bN=d>0?b[0]:b[1];
+  leaf.innerHTML=`<div class="fa">${img(fN)}</div><div class="ba">${img(bN)}</div>`;
+  [[leaf.children[0],fN],[leaf.children[1],bN]].forEach(([el,n])=>{const t=n&&tint&&tint(n);if(t){el.style.background=t;el.classList.add('tn')}});
+  if(d>0)put(Rp,b[1]);else put(L,b[0]);
+  leaf.style.display='block';
+  await leaf.animate([{transform:'rotateY(0deg)'},{transform:`rotateY(${d>0?-90:90}deg) scale(1.03)`,offset:.5},{transform:`rotateY(${d>0?-180:180}deg)`}],{duration:900,easing:'cubic-bezier(.45,.05,.3,1)'}).finished;
+  i=n;paint();leaf.style.display='none';leaf.innerHTML='';busy=false;
+ }
+ v.onclick=e=>{const b=e.target.closest('[data-b]'),t=e.target.closest('[data-to]');if(b)to(i+ +b.dataset.b);if(t)to(+t.dataset.to)};
+ v.onkeydown=e=>{if(e.key==='ArrowRight'){to(i+1);e.preventDefault()}if(e.key==='ArrowLeft'){to(i-1);e.preventDefault()}};
+ let x0=null;const sp=v.querySelector('.sp');sp.onpointerdown=e=>x0=e.clientX;sp.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)to(i+(e.clientX<x0?1:-1));x0=null};
+ paint();
+}
+function book(){
+ return `${FLIPCSS}<style>.bk{padding:clamp(30px,5vw,70px) max(16px,4vw) clamp(40px,6vw,80px);color:#2f0a19}.bk .lbl{font-size:clamp(30px,calc(48*var(--u)),48px);max-width:1000px;margin:0 auto 22px}#bv{--ar:1.55}</style><section class="bk"><p class="lbl">Book</p>${flipMarkup('bv','Matrixarchy art book')}</section>`;
+}
+function bindBook(){
+ mountFlip($('#bv'),SPREADS,n=>`img/m-${n}.webp`);
+ bindZines();
+}
+P.matrixarchy=()=>{
+ const pg=[[595,182,2943,474,612],[594,656,2945,479,610],[597,113,3555,445,547],[596,558,3555,427,547],[598,209,4102,462,598],[599,670,4102,465,598],[603,113,4686,428,538],[602,541,4688,420,536],[605,344,5224,380,496],[604,724,5224,393,496],[607,124,5720,432,548],[606,555,5720,430,549],[609,250,6269,434,564],[608,685,6269,432,565],[611,137,6833,436,548],[610,561,6833,424,548],[613,333,7383,388,504],[612,722,7383,392,505],[623,109,7879,420,542],[624,504,7881,417,540],[601,333,8421,389,503],[600,722,8421,392,503],[615,185,8924,397,516],[614,583,8924,402,517],[616,507,9484,300,390]];
+ const hero=[I('m-macbook',0,126,1280,1003,{alt:'Matrixarchy website on a laptop'}),H(vid('matrixarchy-website','m-screen','crt',false),175,222,932,529)];
+ const it=[
+  I('m-585',421,2431,402,519,{alt:'Book cover'}),
+  ...pg.map(p=>I('m-'+p[0],p[1],p[2],p[3],p[4])),
+  X('Ads',182,9960,200,'lbl',{c:'#2f0a19'}),
+  I('m-617',108,10059,907,604,{alt:'Matrixarchy billboard'}),I('m-619',89,10772,449,674),I('m-620',590,10772,477,678),
+  X('Merch',187,11723,200,'lbl',{c:'#2f0a19'}),
+  I('m-627',531,11848,280,280,{k:'hz'}),I('m-628',212,11830,319,319,{k:'hz'}),I('m-629',825,11793,299,390,{k:'hz'}),I('m-638',684,12149,452,452,{k:'hz'}),I('m-639',372,12061,491,491,{k:'hz'}),I('m-640',177,12176,324,324,{k:'hz'}),
+  X('Social',197,12628,200,'lbl',{c:'#2f0a19'}),
+  I('m-630',144,12601,558,1120),I('m-631',708,12744,400,815),I('m-632',207,13334,357,139),I('m-633',206,12930,357,462),I('m-634',195,12802,374,68),I('m-635',199,13450,369,115),I('m-636',730,12850,356,601),I('m-637',206,12870,357,60)
+ ];
+ return stage(hero,10,0,'hero')+lock({c:'#2f0a19',a:'#0000ff',
+  tag:'Before the internet was a feed, it was a frontier, and cyberfeminists were writing its rules.',
+  meta:[['Project','Matrixarchy'],['Role','Curator, creative director and designer'],['What I made','Exhibition concept, visual identity, 27-page art book, website, billboards, social campaign, merch line']],
+  p:['Matrixarchy is an exhibition I conceived, curated and branded around 1990s Cyberfeminism: the artists, writers and thinkers who treated brand-new technology as a place for feminist experimentation, critique and play.',
+     'I started in the archive. VNS Matrix, Mez Breeze, Linda Dement, Nancy Paterson and Cyberrag set the rules with their own language, so the identity borrows it: glitchy pixel type, acid green on screen blue, and a raised middle finger that became the show’s mark.',
+     'From there I built the whole world around the show. One loud, defiant voice runs through the art book, the website, billboards across the city, a social campaign and a merch line you would actually wear.']})+book()+stage(it,90,2380);
+};
+
+P['beauty-meditation']=()=>{
+ const hero=[X('Beauty Meditation',437,213,503,'ttl',{c:'#d6f04a'}),H(vid('beauty-projection','p-343'),392,580,495,509)];
+ const it=[
+  X('Poster Series',182,1293,300,'lbl',{c:'#fbbdbe'}),
+  H(gif('act-pretty','p-339'),314,1358,516,918),H(gif('pretty-ugly','p-340'),314,2519,516,917),H(gif('be-pretty','p-341'),313,3607,518,923),
+  H(vid('beauty-subway','p-347','',false),327,4738,640,773),I('p-351',182,5611,910,582,{alt:'Three posters on a subway wall'}),
+  H(gif('act-pretty','p-339'),179,6294,268,477),H(gif('pretty-ugly','p-340'),502,6296,269,477),H(gif('be-pretty','p-341'),826,6293,269,480)
+ ];
+ return stage(hero,10,0,'hero')+lock({c:'#fbbdbe',a:'#d6f04a',
+  tag:'Act pretty. Be pretty. Pretty, pretty, pretty, until the word stops meaning anything.',
+  meta:[['Project','Beauty Meditation'],['Role','Creative director, designer and motion designer'],['What I made','Three motion posters in After Effects, public projections, subway poster campaign']],
+  p:['A motion poster series built on one contrast: pretty and ugly. As a woman, I’m expected to look pretty or to be chasing it, so I made posters that repeat that demand until it sounds as exhausting as it is.',
+     'The concept comes from feminist thinking on beauty: <i>The Beauty Myth</i>, body neutrality, body positivity, and the unpaid <i>aesthetic labor</i> of dieting, makeup and surgery that women are expected to perform.',
+     'I designed and animated all three posters, then took them off the screen and projected them in public. The script lettering drifts across walls and windows like a whisper you can’t shake.']})+stage(it,90,1240);
+};
+
+P['record-label']=()=>{
+ const hero=[X('Record Label Identity',240,184,800,'ttl sm',{c:'#d6f04a'}),I('r-371',321,290,637,756,{alt:'Original Paramount label'})];
+ const it=[
+  X('Old Label',182,1050,250,'lbl',{c:'#2f0a19'}),I('r-373',407,1135,387,456),
+  X('Identity Video',172,1692,300,'lbl',{c:'#2f0a19'}),
+  H(`<img src="img/m-macbook.webp" alt="" style="position:absolute;left:7.45%;width:85.16%;height:100%">`,72,1761,1136,757),
+  H(vid('record-identity','r-396'),293,1833,695,391),
+  H(vid('record-subway','r-378'),138,2570,1004,564),I('r-380',138,3176,1004,668,{alt:'Billboard'}),
+  X('Socials',180,3886,250,'lbl',{c:'#2f0a19'}),
+  I('m-630',578,3875,360,721),I('r-383',612,3998,243,36),I('r-384',342,3975,236,485),I('r-385',353,3980,214,472),H(vid('record-insta','r-386','',false),618,4021,232,429),I('r-387',612,4424,238,73),
+  X('Merch',180,4548,250,'lbl',{c:'#2f0a19'}),
+  I('r-390',511,4609,769,548,{k:'hz'}),I('r-391',361,4875,561,561,{k:'hz'}),I('r-392',0,4753,559,559,{k:'hz'}),I('r-393',235,4596,560,560,{k:'hz'}),
+  H(vid('record-summary','r-396'),163,5413,953,536)
+ ];
+ return stage(hero,10,0,'hero')+lock({c:'#2f0a19',a:'#d6f04a',
+  tag:'A 1960s record label, rebuilt for people who stream everything and still buy vinyl.',
+  meta:[['Project','Record Label Identity'],['Client','Paramount Records'],['Role','Creative director and brand designer'],['What I made','Research, visual identity, identity video, ad campaign, social, merch']],
+  p:['Paramount’s 1960s identity was bold, geometric and a little hypnotic. I dug into the era, its artists and its print work, and asked what that same confidence would look like today.',
+     'I rebuilt the mark into a modular system that spins, stacks and repeats, held it to a tight red, black and white palette, and launched it with a contemporary campaign starring artists the label originally signed, like Ma Rainey, Jelly Roll Morton and Blind Lemon Jefferson.',
+     'The campaign carries the label’s legacy into the present across subway posters, billboards, social and merch, and the client was thrilled with where it landed.']})+stage(it,90,1000);
+};
+
+const VOLS=[
+ {n:1,fruit:'peach',name:'Volume One',sub:'Essay Excerpts on Southern Queerness',c:'#C92119',pages:20},
+ {n:2,fruit:'banana',name:'Volume Two',sub:'A Collection of Queer Southerner Survey Feedback',c:'#E8B420',pages:32},
+ {n:3,fruit:'kiwi',name:'Volume Three',sub:'Cultural Comparisons between Queerness & Southernness',c:'#EE8DAD',pages:24,untinted:[10,11,12,13,14,15,16,17]},
+ {n:4,fruit:'orange',name:'Volume Four',sub:'A Southern Queer History Lesson',c:'#62B1DD',pages:20}];
+const zSpreads=p=>{const a=[[null,1]];for(let k=2;k<p;k+=2)a.push([k,k+1]);if(p%2===0)a.push([p,null]);return a};
+let zVol=0;
+function showVol(k){
+ zVol=k;const v=VOLS[k],root=$('#zv');if(!root)return;
+ document.querySelectorAll('.vt button').forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-selected',j===k)});
+ $('#zcap').innerHTML=`<b>${v.name}</b> · ${v.sub} · ${v.pages} pages`;
+ mountFlip(root,zSpreads(v.pages),n=>`sf/${v.n}/${String(n).padStart(2,'0')}.jpg`,n=>(v.untinted||[]).includes(n)?'':v.c);
+}
+function bindZines(){
+ if(!$('#zv'))return;
+ document.querySelectorAll('[data-vol]').forEach(b=>b.addEventListener('click',()=>{showVol(+b.dataset.vol);}));
+ showVol(0);
+}
+P['southern-fruit']=()=>`${FLIPCSS}<style>
+.sf{color:#2a1210}
+.sf .top{max-width:1180px;margin:0 auto;padding:calc(184*var(--u)) 20px 0;text-align:center}.sf .top .ttl{margin:0 auto}
+.sf .hero .t{width:min(100%,880px);height:auto;margin:0 auto}
+.sf .hero .s{width:min(70%,420px);height:auto;margin:22px auto 0}
+.sf .fr{display:flex;justify-content:center;gap:clamp(10px,4vw,48px);margin:clamp(24px,4vw,48px) 0 0;padding:0;list-style:none}
+.sf .fr button{position:relative;width:clamp(64px,11vw,130px);aspect-ratio:1;border:0;background:none;padding:0;transition:transform .3s cubic-bezier(.2,.9,.25,1)}
+.sf .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.sf .fr .c{opacity:0}.sf .fr button:hover,.sf .fr button:focus-visible{transform:translateY(-8px) rotate(-6deg)}.sf .fr button:hover .c,.sf .fr button:focus-visible .c{opacity:1}
+.sf .fr .hint{display:block;font:italic 300 16px "Inria Serif",serif;margin-top:14px}
+.sf .wide{max-width:1180px;margin:0 auto;padding:clamp(30px,5vw,60px) max(16px,4vw) 0}
+.sf .wide img{width:100%;height:auto}
+.sf .sec{max-width:1180px;margin:0 auto;padding:clamp(50px,7vw,100px) max(16px,4vw) 0}
+.sf .sec .lbl{font-size:clamp(30px,calc(48*var(--u)),48px);margin:0 0 20px}
+.sf .sec p.cap{font-size:18px;line-height:1.5;max-width:60ch;margin:0 0 26px}
+.sf .vt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1000px;margin:0 auto 26px}
+.sf .vt button{display:grid;justify-items:center;gap:6px;padding:8px 4px;border:0;background:none;color:inherit;font:700 15px/1.2 "Work Sans",sans-serif;opacity:.45;transition:opacity .2s}
+.sf .vt button img{width:54px;height:54px;object-fit:contain}
+.sf .vt button.on,.sf .vt button:hover{opacity:1}.sf .vt button.on span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.sf #zcap{text-align:center;max-width:1000px;margin:0 auto 18px;font-size:17px}
+.sf .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.sf .two img,.sf .one img{width:100%;height:auto;display:block}
+.sf .site{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#2a1210;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font:700 18px "Work Sans",sans-serif}
+.sf .site:hover{color:#4b1d6b}
+.sf .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,56px);max-width:820px;margin:10px auto 0;padding:0;list-style:none}
+.sf .btns img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(60,20,0,.28));transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.sf .btns li:nth-child(odd) img{transform:rotate(-4deg)}.sf .btns li:nth-child(even) img{transform:rotate(5deg)}
+.sf .btns li img:hover{transform:translateY(-10px) rotate(0) scale(1.05)}
+.sf .mo video{width:100%;height:auto;display:block;background:#000}
+@media(max-width:700px){.sf .top{padding-top:10px}.sf .top .ttl{font-size:40px}.sf .vt{grid-template-columns:repeat(2,minmax(0,1fr))}.sf .two{grid-template-columns:1fr}}
+</style><div class="sf">
+<section class="top"><h1 class="ttl" style="color:#4b1d6b">Southern Fruit</h1></section>
+<div class="wide"><img src="img/sf-covers.webp" alt="The four Southern Fruit zine covers in red, yellow, pink and blue"></div>
+${lock({c:'#2a1210',a:'#4b1d6b',
+ tag:'Pageants, rodeos, Mardi Gras, church on Sunday. The South taught queer kids how to perform long before anyone let them.',
+ meta:[['Project','Southern Fruit'],['Role','Creator, researcher, editor, designer and developer'],['What I made','Four zines (20 to 32 pages each), 9 button designs in 8 colors, three stash boxes, a one-of-one stained glass cowboy boot, logo motion, and a designed and coded website']],
+ p:['Queer Southerners love a home that doesn’t always love them back, and that love gets dismissed twice: once by a South that rejects them, and again by a North that calls Southern culture backward, tacky or embarrassing.',
+    'Southern Fruit argues the opposite. The traditions Northerners sneer at, from pageants and rodeos to Mardi Gras, homecoming and church spectacle, run on the same excess, performance and chosen community that shape queer life. Staying attached to the South isn’t nostalgia or self-betrayal. It’s recognition.',
+    'I made it a series of four zines, each with its own fruit and color: essay excerpts, survey feedback from queer Southerners, cultural comparisons, and a queer Southern history lesson. They’re hidden in stash boxes cut into thrifted cookbooks and a Bible, alongside buttons, a stained glass boot and an embroidered doily, so opening one feels like finding something tucked away at home.']})}
+<section class="sec" id="zines"><p class="lbl">The Zines</p>
+<div class="vt" role="tablist" aria-label="Volumes">${VOLS.map((v,k)=>`<button type="button" role="tab" data-vol="${k}"><img src="sf/${v.fruit}-c.png" alt=""><span>${v.name}</span></button>`).join('')}</div>
+<p id="zcap"></p>${flipMarkup('zv','Southern Fruit zine','nt')}</section>
+<section class="sec"><p class="lbl">Buttons</p><p class="cap">Nine designs, each printed in eight colors.</p>
+<ul class="btns"><li><img src="img/sf/btn/juicy.webp" alt="Juicy button" loading="lazy"></li><li><img src="img/sf/btn/howdy-gay.webp" alt="Howdy Gay! button" loading="lazy"></li><li><img src="img/sf/btn/drag-queen.webp" alt="Drag Queen button" loading="lazy"></li><li><img src="img/sf/btn/fruity.webp" alt="Fruity button" loading="lazy"></li><li><img src="img/sf/btn/sweet-as-a-peach.webp" alt="Sweet as a Peach button" loading="lazy"></li><li><img src="img/sf/btn/queer-or-and-southern.webp" alt="Queer or and Southern button" loading="lazy"></li><li><img src="img/sf/btn/big.webp" alt="Big! button" loading="lazy"></li><li><img src="img/sf/btn/bless-your-heart.webp" alt="Bless Your Heart button" loading="lazy"></li><li><img src="img/sf/btn/queer-elder.webp" alt="Queer Elder button" loading="lazy"></li></ul></section>
+<section class="sec"><p class="lbl">Making the buttons</p><p class="cap">Printed on fluorescent paper, cut out by hand and pressed one at a time.</p>
+<div class="one"><img src="img/p/bt/04.webp" alt="Southern Fruit buttons mid-press on a cutting mat" loading="lazy"></div></section>
+<section class="sec"><p class="lbl">One of One</p>
+<div class="two"><div><img src="img/sf/boot.webp" alt="Stained glass cowboy boot" loading="lazy"></div><div><img src="img/sf/doily.webp" alt="Embroidered doily that reads Queer" loading="lazy"></div></div></section>
+<section class="sec mo"><p class="lbl">Social Post</p><p class="cap">The launch post: the wordmark cycles through each zine’s color as the fruit tumbles in, then “out now.”</p>
+<video muted loop playsinline autoplay preload="auto" poster="videos/sf-motion.jpg"><source src="videos/sf-motion.mp4" type="video/mp4"></video></section>
+<section class="sec"><p class="lbl">Website</p><p class="cap">I designed and coded a companion site where you pick a fruit, the screen floods with its color, and the zine opens to read page by page.</p>
+<a class="site" href="https://clairegilbreath7.github.io/southern-fruit/" target="_blank" rel="noopener">Visit the Southern Fruit site →</a></section>
+</div>`;
+
+const XCSS=`<style>
+.xp .top{max-width:1180px;margin:0 auto;padding:calc(184*var(--u)) 20px 0;text-align:center}.xp .top .ttl{margin:0 auto}
+.xp .hero{max-width:1180px;margin:0 auto;padding:clamp(30px,5vw,60px) max(16px,4vw) 0}.xp .hero img{width:100%;height:auto;display:block}
+.xp .sec{max-width:1180px;margin:0 auto;padding:clamp(50px,7vw,100px) max(16px,4vw) 0}
+.xp .sec .lbl{font-size:clamp(30px,calc(48*var(--u)),48px);margin:0 0 22px;color:var(--xa)}
+.xp .gr{display:grid;gap:18px}.xp .gr.c1{grid-template-columns:repeat(2,minmax(0,1fr))}.xp .gr.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xp .gr img{width:100%;height:auto;display:block}.gr.nw{max-width:560px}.gr.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}@media(max-width:700px){.gr.c5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.xp .vw{position:relative;aspect-ratio:16/9;max-width:1000px;margin:0 auto}
+.xp .lks{display:flex;flex-wrap:wrap;gap:12px 32px}
+.xp .lks a{display:inline-flex;align-items:center;min-height:44px;color:var(--xc);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font:700 18px "Work Sans",sans-serif}
+.xp .lks a:hover{color:var(--xa)}
+.xp .bv{color:var(--xc)}
+@media(max-width:700px){.xp .top{padding-top:10px}.xp .top .ttl{font-size:40px}.xp .gr.c1,.xp .gr.c3{grid-template-columns:1fr}}
+</style>`;
+const xi=p=>`<img src="img/p/${p.includes('.')?p:p+'.webp'}" alt="" loading="lazy">`;
+function xpage(k){
+ const v=XP[k];
+ return `${FLIPCSS}${XCSS}<div class="xp" style="--xc:${v.c};--xa:${v.a}">
+<section class="top"><h1 class="ttl" style="color:${v.a}">${v.title}</h1></section>
+<div class="hero">${xi(v.hero||v.card)}</div>
+${lock({c:v.c,a:v.a,tag:v.tag,meta:v.meta,p:v.p})}
+${v.flip?`<section class="sec"><p class="lbl">${v.flip.label}</p>${flipMarkup('xf','The '+v.flip.label.toLowerCase(),'nt')}</section>`:''}
+${v.vtop?VID(v):''}${(v.sec||[]).map(([lbl,ims,cols])=>`<section class="sec">${lbl?`<p class="lbl">${lbl}</p>`:''}<div class="gr ${cols===1?'c1':cols===3?'c3':cols===2?'nw':cols===5?'c5':''}">${ims.map(xi).join('')}</div></section>`).join('')}
+${v.vtop?'':VID(v)}${v.links?`<section class="sec"><div class="lks">${v.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} →</a>`).join('')}</div></section>`:''}
+</div>`;
+}
+const VID=v=>v.vid?`<section class="sec"><p class="lbl">${v.vid[0]}</p><div class="vw">${vid(v.vid[1],'','',!!v.vid[2])}</div></section>`:'';
+function bindXP(){const el=$('#xf');if(!el)return;const v=XP[cur];if(!v||!v.flip)return;mountFlip(el,zSpreads(v.flip.n),n=>`img/p/${v.flip.dir}/${String(n).padStart(2,'0')}.webp`)}
+Object.keys(XP).forEach(k=>{P[k]=()=>xpage(k)});
+
+P.about=()=>`<style>
+.ab{max-width:1180px;margin:0 auto;padding:calc(180*var(--u)) max(20px,5vw) clamp(56px,7vw,100px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;color:var(--plum)}
+.ab h1{font:italic 700 clamp(48px,7.8vw,100px)/1 "Inria Serif",serif;letter-spacing:-.07em;color:#f92d32;margin:0 0 28px;grid-column:1/-1;text-align:center}
+.ab .ph{position:relative;align-self:start}
+.ab .ph img{width:100%;height:auto;border-radius:2px;transform:rotate(-2deg);box-shadow:10px 12px 0 #0000ff}
+.ab .ph .st{position:absolute;width:30%;right:-8%;bottom:-6%}
+.ab .tx p{margin:0 0 1.1em;font-size:20px;line-height:1.55;max-width:64ch}
+.ab .tx p:first-child{font-size:26px;line-height:1.35}
+@media(max-width:760px){.ab{grid-template-columns:1fr;padding-top:10px;gap:34px}.ab .ph{position:relative;top:0;max-width:340px;margin:0 auto}}
+</style><section class="ab"><h1>About Me</h1><div class="ph"><img src="img/70-516.webp" alt="Portrait of Claire"><div class="st">${starSvg('#2dcd10','#4e2d00')}</div></div><div class="tx">${[
+`I am a designer interested in people, culture, and the worlds we build around ourselves. I grew up in Texas, moved to Seattle, and now live in New York. Moving between places with such different identities has made me pay attention to the ways people create culture—through the places they gather, what they wear, the music they listen to, the things they make, and even the way a restaurant, bar, or neighborhood can develop its own personality.`,
+`These environments and the people who shape them influence how I see the world and what I bring to my work. In high school, I joined a film club where I learned the basics of photography and filmography rules. I learned how to express myself through storytelling. My free time was spent at the ballet barre and high school musical practice. I was fascinated by anything performing arts–my mom and I spent hours at the local Cinemark. I loved beautiful things and I loved feeling so many emotions. These early passions have never left me.`,
+`I went to Baylor University where I studied Communication and Film. I still take hundreds and hundreds of photos and go to the movies weekly. Following graduation, I moved to Seattle, where I worked as a Sales Representative at Amazon Web Services. With the flexibility of working remotely, I began traveling the world—from small, but stunning, local Washington hiking trips to Madeira, Maastricht, or Mallorca—and photographed my journeys.`,
+`After five years at AWS, I wanted to stay true to myself and what I had always known was my interest–creating beautiful things and creating meaning in my own life. I applied to my dream school, The New School, in my dream city, New York City, on a whim. When I received the acceptance letter, there was no other option than to uproot my whole life and chase my dreams.`,
+`In New York I met an 85 year old artist named Frank Regan outside my childhood friend’s apartment stoop. In his small Greenpoint apartment I couldn’t help but notice the gorgeous painted canvas rolls thumbtacked to the walls—we counted 180 paintings. With no gallery experience, I began emailing and calling local galleries, and with the help of my friend Charlie we got a hit at Urbane Arts Society. I art directed a website, zine, and posters for the show, <i>Portals</i>. It was Frank’s final outing before he passed in October, and I will never forget everything I learned from him.`,
+`As a queer person, I am especially interested in identity, community, and the spaces people create to express themselves and connect with one another. I am drawn to big ideas and the challenge of bringing them to life—making something unexpected that people haven’t seen before, something that makes people feel something or want to talk about it afterward.`,
+`I do my best work around people who challenge me, bring different perspectives, and are excited to make something together. As a twin and one of four girls, I am used to standing up for what I want, collaborating, and fighting to stand out. I see a future at an ad agency working on beautiful campaigns—a lipgloss brand or the new A24 film title sequence—making work that people remember, talk about, or experience in a new way.`
+].map(p=>`<p>${p}</p>`).join('')}</div></section>${contactBlock()}`;
+
+const contactBlock=()=>`<style>
+.cmw{background:#d6f04a}.cm{position:relative;max-width:1280px;margin:0 auto;padding:clamp(56px,calc(110*var(--u)),110px) max(20px,calc(182*var(--u))) clamp(150px,20vw,300px);color:var(--plum)}
+.cm h1{font:italic 700 clamp(52px,7.8vw,100px)/1 "Inria Serif",serif;letter-spacing:-.07em;color:#0000ff;margin:0 0 calc(56*var(--u) + 18px);text-align:center}
+.cm dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3.4vw,46px) 18px;align-items:baseline}
+.cm dt{font:italic 700 clamp(24px,3.1vw,40px)/1.1 "Inria Serif",serif}
+.cm dd{margin:0;font:700 clamp(19px,2.5vw,32px)/1.2 "Inria Serif",serif;overflow-wrap:anywhere}
+.cm dd a{text-decoration:none;background:linear-gradient(#0000ff,#0000ff) 0 100%/0 3px no-repeat;transition:background-size .35s}
+.cm dd a:hover{background-size:100% 3px}
+.cm .stars{position:absolute;left:calc(760*var(--u));top:calc(250*var(--u));width:calc(230*var(--u));height:calc(350*var(--u));pointer-events:none}
+.cm .stars div{position:absolute;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{transform:rotate(14deg) scale(1.08)}}
+@media(max-width:700px){.cm dl{grid-template-columns:1fr;gap:4px}.cm dd{margin-bottom:18px}.cm .stars{display:none}}
+</style><div class="cmw" id="contact-me"><section class="cm"><h1>Contact Me</h1><div class="stars">${[[0,98,148,-0],[75,24,101,.8],[131,261,92,1.6]].map(s=>`<div style="left:calc(${s[0]}*var(--u));top:calc(${s[1]}*var(--u));width:calc(${s[2]}*var(--u));height:calc(${s[2]}*var(--u));animation-delay:${s[3]}s">${starSvg('#ff6a59','#4e2d00')}</div>`).join('')}</div><dl>
+<dt>Email:</dt><dd><a href="mailto:gilbreathclaire@gmail.com">gilbreathclaire@gmail.com</a></dd>
+<dt>Phone:</dt><dd><a href="tel:+17134449175">713-444-9175</a></dd>
+<dt>Linkedin:</dt><dd><a href="https://www.linkedin.com/in/clairegilbreath" target="_blank" rel="noopener">clairegilbreath</a></dd>
+<dt>Instagram:</dt><dd><a href="https://www.instagram.com/clairegilbreathcreative" target="_blank" rel="noopener">clairegilbreathcreative</a></dd></dl></section></div>`;
+
+/* ---------- header, footer ---------- */
+const NAV=['work','about'],LAB={work:'Work',about:'About'};
+const logoHtml=`<a class="logo" href="#home" aria-label="claire, home">${[...'claire'].map(c=>`<span>${c}</span>`).join('')}</a>`;
+function header(r){
+ const cur=PROJ.includes(r)?'work':(NAV.includes(r)?r:null);
+ const left=cur||'work',rest=NAV.filter(n=>n!==left);
+ $('#hd').innerHTML=`<div class="l"><a href="#${left}" class="${cur?'on':''}" ${r===left?'aria-current="page"':''}>${LAB[left]}</a></div>${logoHtml}<nav class="r" aria-label="Menu">${rest.map(n=>`<a href="#${n}">${LAB[n]}</a>`).join('')}</nav>`;
+}
+function footer(r){
+ const i=PROJ.indexOf(r),next=i>-1?PROJ[(i+1)%PROJ.length]:null;
+ $('#ft').innerHTML=`<div class="in"><div class="wm">claire</div><nav aria-label="Footer">${next?`<a href="#${next}">Next: ${NAMES[next]} →</a>`:''}<a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a></nav><div class="ct"><a href="mailto:gilbreathclaire@gmail.com">gilbreathclaire@gmail.com</a><br><a href="tel:+17134449175">713-444-9175</a></div><div class="cr"><span>New York City designer with a love of all things beautiful</span><span>site designed and coded by claire gilbreath</span></div></div>`;
+}
+
+/* ---------- animations ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function nameIntro(){
+ const a=$('.logo');if(!a||RM)return;
+ const sp=[...a.children],o=[0,.08,.2,.3,.42,.5,.58,.66,.8,.9,1];
+ const ls=[-.15,-.15,-.15,.3,.3,-.15,-.15,-.02,-.02,-.15,-.15],wt=[600,600,600,500,500,600,600,600,600,640,640];
+ a.animate(o.map((f,i)=>({offset:f,easing:'cubic-bezier(.65,0,.35,1)',letterSpacing:ls[i]+'em',fontWeight:wt[i],opacity:i?1:0,transform:i?'none':'translateY(-30px)'})),{duration:3400,fill:'backwards'});
+ const D={x:[-.22,0,0,.06,.02,.12],y:[0,-.2,-.05,.13,.29,0]};
+ sp.forEach((s,j)=>{s.animate(o.map((f,i)=>({offset:f,easing:i===6?'cubic-bezier(.3,1.6,.5,1)':'cubic-bezier(.65,0,.35,1)',transform:(i===7||i===8)?`translate(${D.x[j]}em,${D.y[j]}em)`:'none'})),{duration:3400})});
+}
+function collageIntro(){
+ if(RM)return;
+ const els=[...document.querySelectorAll('.home .stage>.pc')];
+ els.forEach((el,i)=>{
+  const x=parseFloat(el.style.left.match(/[\d.]+/)),y=parseFloat(el.style.top.match(/[\d.]+/)),w=parseFloat(el.style.width.match(/[\d.]+/)),cx=x+w/2;
+  let d=el.dataset.d||(cx<430?'l':cx>850?'r':y<380?'t':'b');
+  if(d==='s'){el.animate([{transform:'scale(0) rotate(-200deg)'},{transform:'scale(1.25) rotate(10deg)',offset:.7},{transform:'none'}],{duration:1100,delay:3000,easing:'ease-out',fill:'backwards'});return}
+  const m={l:'translate(-110vw,0)',r:'translate(110vw,0)',t:'translate(0,-110vh)',b:'translate(0,110vh)',p:'translate(0,80vh) rotate(14deg)'}[d];
+  const rot=((i*37)%17-8);
+  el.animate([{transform:`${m} rotate(${rot}deg)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:2600+((i*173)%1300),delay:(d==='p'?2300:250+i*85),easing:'cubic-bezier(.16,.9,.24,1)',fill:'backwards'});
+ });
+}
+
+function bindVideos(){
+ const vs=[...app.querySelectorAll('video')];
+ vs.forEach(v=>{v.muted=true;v.play().catch(()=>{})});
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'200px'});vs.forEach(v=>io.observe(v))}
+ app.querySelectorAll('.vd').forEach(w=>{
+  const v=w.querySelector('video'),b=w.querySelector('.mute');if(!b)return;
+  const sync=()=>{const on=!v.muted;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Mute video':'Unmute video');b.querySelector('span').textContent=on?'Sound on':'Sound off';b.querySelector('.x').style.display=on?'none':'';b.querySelector('.w').style.display=on?'':'none'};
+  b.addEventListener('click',()=>{app.querySelectorAll('video').forEach(o=>{if(o!==v)o.muted=true});v.muted=!v.muted;v.play().catch(()=>{});app.querySelectorAll('.vd').forEach(x=>x.dispatchEvent(new Event('sync')))});
+  w.addEventListener('sync',sync);sync();
+ });
+}
+/* ---------- router + blink ---------- */
+const app=$('#app'),lids=[...document.querySelectorAll('#blink i')];
+let toContact=false;
+function route(){const h=location.hash.slice(1);if(h==='contact'||h==='contact-me'){toContact=true;return 'about'}return P[h]?h:'home'}
+function render(r){
+ const t=T[r],ds=document.documentElement.style;
+ ds.setProperty('--bg',t.bg);ds.setProperty('--ink',t.ink);ds.setProperty('--logo',t.logo);ds.setProperty('--star',t.star);$('#ft').style.setProperty('--fc',t.fc);
+ header(r);app.innerHTML=P[r]();footer(r);app.classList.toggle('sp',r!=='about');
+
+ bindVideos();bindBook();bindXP();
+ document.title=(r==='home'?'claire gilbreath':(NAMES[r]||LAB[r])+' — claire gilbreath');
+ if(r==='home'){nameIntro();collageIntro()}
+}
+let busy=false,cur=null;
+async function go(){
+ const r=route();const tc=toContact;toContact=false;if(r===cur){if(tc)$('#contact-me').scrollIntoView({behavior:'smooth'});return}const first=cur===null;cur=r;
+ const land=()=>tc?$('#contact-me').scrollIntoView():scrollTo(0,0);
+ if(first||RM){render(r);land();return}
+ const blink=true;
+ if(blink){
+  busy=true;
+  await Promise.all(lids.map(l=>l.animate([{transform:getComputedStyle(l).transform},{transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.55,0,.6,1)',fill:'forwards'}).finished));
+  render(r);land();
+  await new Promise(s=>setTimeout(s,140));
+  app.animate([{transform:'scaleY(.86)',filter:'blur(3px)'},{transform:'none',filter:'none'}],{duration:760,easing:'cubic-bezier(.2,.9,.25,1)'});
+  await Promise.all(lids.map((l,i)=>l.animate([{transform:'translateY(0)'},{transform:`translateY(${i?102:-102}%)`}],{duration:760,easing:'cubic-bezier(.2,.9,.25,1)',fill:'forwards'}).finished));
+  lids.forEach(l=>l.getAnimations().forEach(x=>x.cancel()));
+  busy=false;
+ }else{
+  const fo=app.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
+  await fo.finished;
+  render(r);land();fo.cancel();
+  app.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'});
+ }
+}
+addEventListener('hashchange',go);go();
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ const h=a.getAttribute('href').slice(1);if(!h)return;
+ e.preventDefault();
+ if(location.hash.slice(1)===h){if(route()===cur){scrollTo({top:0,behavior:RM?'auto':'smooth'})}else go()}
+ else{try{history.pushState(null,'','#'+h)}catch(_){location.hash=h;return}go()}
+});
+
+/* ---------- star cursor ---------- */
+const c=$('#cur');
+if(matchMedia('(pointer:fine)').matches){
+ let tx=-99,ty=-99,x=-99,y=-99,a=0;
+ document.documentElement.classList.add('fine');
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;c.classList.toggle('big',!!e.target.closest('a,button'))});
+ document.addEventListener('pointerleave',()=>c.style.opacity=0);
+ document.addEventListener('pointerenter',()=>c.style.opacity='');
+ (function loop(){x+=(tx-x)*.35;y+=(ty-y)*.35;a+=.6;c.style.transform=`translate(${x}px,${y}px) rotate(${a}deg)`;requestAnimationFrame(loop)})();
+}
+}
+</script>
+</body>
+</html>
