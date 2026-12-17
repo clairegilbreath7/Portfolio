@@ -25,6 +25,7 @@ a{color:inherit}
 img{display:block;max-width:none}
 html.fine,html.fine *{cursor:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -37,7 +38,8 @@ html.fine,html.fine *{cursor:none!important}
 .hd a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .hd a:hover::after,.hd a.on::after{transform:scaleX(1)}
 .hd a:not(.logo){text-transform:uppercase;letter-spacing:.02em}
-.logo{text-transform:none!important;font:600 max(46px,calc(82.2*var(--u)))/1 "Work Sans",sans-serif;letter-spacing:-.15em;color:var(--logo)!important;padding-right:.15em!important;white-space:nowrap}
+.logo{text-transform:none!important;font:600 max(46px,calc(82.2*var(--u)))/1 "Work Sans",sans-serif;letter-spacing:-.065em;color:var(--logo)!important;padding-right:.065em!important;white-space:nowrap}
+.logo span{display:inline-block;will-change:transform}
 .logo::after{display:none}
 .logo span{display:inline-block}
 a:focus-visible{outline:2px dashed currentColor;outline-offset:4px}
@@ -92,7 +94,7 @@ main{position:relative;transform-origin:50% 50%}
 <style>
 .ft{background:var(--plum);color:var(--fc,#d6f04a);padding:56px max(20px,5vw) 36px;transition:color .4s}
 .ft .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:end}
-.ft .wm{font:600 64px/1 "Work Sans",sans-serif;letter-spacing:-.15em;padding-right:.15em}
+.ft .wm{font:600 64px/1 "Work Sans",sans-serif;letter-spacing:-.065em;padding-right:.065em}
 .ft nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:700;font-size:19px}
 .ft nav a{text-decoration:none}.ft nav a:hover{text-decoration:underline}
 .ft .ct{text-align:right;font-size:16px;line-height:1.5}
@@ -129,106 +131,114 @@ const XP={
  'all-the-things-she-said':{name:'All The Things She Said',kind:'work',card:'at/card',hero:'at/running-white.gif',line:'A club-night lyric video where the type is the one dancing.',
   t:{bg:'#0d0d0d',ink:'#fff',logo:'#f4f1ea',star:'#e1261c',fc:'#3b4cff'},c:'#f4f1ea',a:'#3b4cff',title:'All The Things She Said',
   tag:'You texted your situationship. They never answered. It’s Friday, and you’re going to the club where they “totally won’t be.”',
-  meta:[['Project','Type Tempo: All The Things She Said'],['Role','Motion designer and art director'],['What I made','A kinetic typography lyric video in After Effects, 2026']],
+  meta:[['Project','Type Tempo: All The Things She Said'],['Role','Motion designer and art director'],['What I made','A kinetic typography lyric video in After Effects, 2026'],['Tools','Adobe After Effects, Illustrator']],
   p:['A club-inspired lyric video for Harrison’s “All The Things She Said” that captures the rush of being out at night, when everything feels amplified: drunk, euphoric, and maybe about to run into someone.',
      'Saturated red and electric blue, pulsing type, digital glow and soft blur recreate the slightly cinematic feeling of a packed dance floor, with a quiet nod to the tension of <i>Heated Rivalry</i>.',
      'Typography is the main performer. The lyrics stretch, flicker and vibrate in sync with the beat, mirroring the rhythm of bodies in motion.'],
   vtop:1,vid:['The film','attss',1],
   sec:[['Moments',['at/all.gif','at/running-red.gif','at/believe.gif','at/enough.gif'],1],['Frame stills',['at/s1','at/s2','at/s3','at/s4','at/s5','at/s6'],3],['Artboards',['at/ab/01','at/ab/02','at/ab/03','at/ab/04','at/ab/05','at/ab/06','at/ab/07','at/ab/08','at/ab/09','at/ab/10','at/ab/11','at/ab/12','at/ab/13','at/ab/14','at/ab/15','at/ab/16','at/ab/17','at/ab/18','at/ab/19','at/ab/20','at/ab/21','at/ab/22','at/ab/23','at/ab/24'],5]]},
- 'the-loneliest-generation':{name:'The Loneliest Generation',kind:'work',card:'lg/01',hero:'lg/hero',line:'A book and two websites of data and poetry on loneliness.',
-  t:{bg:'#0f4b4e',ink:'#f3e9dc',logo:'#f3e9dc',star:'#e2563f',fc:'#e2563f'},c:'#f3e9dc',a:'#ff8a6e',title:'The Loneliest Generation',
+ 'the-loneliest-generation':{name:'The Loneliest Generation',kind:'work',card:'lg/01',hero:'lg/chart',line:'A book and two websites of data and poetry on loneliness.',
+  t:{bg:'#0b1942',ink:'#f3eadd',logo:'#f3eadd',star:'#409198',fc:'#eed37d'},c:'#f3eadd',a:'#eed37d',title:'The Loneliest Generation',
   tag:'Take your AirPods out. Someone on the train might change your life.',
-  meta:[['Project','The Loneliest Generation'],['Role','Editor, designer and developer'],['What I made','A 36-page printed book, a scrolling website and a 3D gallery site, coded by hand']],
+  meta:[['Project','The Loneliest Generation'],['Role','Editor, designer and developer'],['What I made','A 36-page printed book, a scrolling website and a 3D gallery site, coded by hand'],['Tools','Adobe InDesign, HTML, CSS, JavaScript']],
   p:['A collection of data and poetry on loneliness, dedicated to Gen Z. It pairs research on who is lonely and why (religious “nones,” the loneliest states, walkable cities, the surgeon general’s warning) with personal essays and poems about connection.',
      'The book treats data as art: loneliness rates become an oil painting, and every spread mixes statistics with first-person stories, like a conversation on the AirTrain or a boiling-water tap that killed the ritual of making tea.',
      'I carried it onto the web twice: a long scrolling site whose background slowly turns from teal to deep red, and a rotating 3D ring of photos that opens each story when you hover over it.'],
   flip:{label:'Book',dir:'lg',n:35},
-  links:[['See the scrolling site','https://codepen.io/Clairegilb/live/JobKMPz'],['See the 3D gallery site','https://codepen.io/Clairegilb/live/GgNqwQV']]},
+  sites:[['The scrolling site','JobKMPz'],['The 3D gallery','GgNqwQV']],
+  links:[['Open the scrolling site','https://codepen.io/Clairegilb/live/JobKMPz'],['Open the 3D gallery','https://codepen.io/Clairegilb/live/GgNqwQV']]},
  'frank-regan':{name:'Frank Regan: Portals',kind:'work',card:'fr/hero',line:'Logo, website and catalog for an 85-year-old painter’s first show.',
   t:{bg:'#141210',ink:'#f2ede4',logo:'#f2ede4',star:'#e98a3c',fc:'#e98a3c'},c:'#f2ede4',a:'#e98a3c',title:'Frank Regan',
   tag:'180 paintings thumbtacked to the walls of a Greenpoint apartment. Nobody had ever seen them.',
-  meta:[['Project','Portals: the paintings of Frank Regan'],['Role','Curator, art director and designer'],['What I made','Logo, website, exhibition catalog, posters and a memorial slideshow']],
-  p:['I met Frank Regan, an 85-year-old artist, on my friend’s stoop in Greenpoint. In his apartment I couldn’t stop looking at the painted canvas rolls on the walls. We counted 180.',
+  meta:[['Project','Portals: the paintings of Frank Regan'],['Role','Curator, art director and designer'],['What I made','A logo for his art, the website, exhibition catalog and posters'],['Tools','Adobe InDesign, Illustrator, Photoshop']],
+  p:['I met Frank Regan, an 85-year-old artist, on a Greenpoint stoop and found 180 paintings thumbtacked to his walls. I found his work its first show, <i>Portals</i>, and designed a logo for his art along with the website, catalog and posters. Frank passed in October, not long after the opening. Rest in peace, Frank.',
      'With no gallery experience, I emailed and called galleries until Urbane Arts Society said yes. Together with my friend Charlie, we chose 20 paintings for <i>Portals</i>, and I art directed everything around it: the logo, the website, the catalog and the posters.',
      'It was Frank’s final outing before he passed in October. The catalog and site keep his work, and the way he talked about it, in the world.'],
   sec:[['The opening at Urbane Arts Society',['fr/show1']],['',['fr/show2','fr/show3'],1],['',['fr/show4','fr/show5'],1]],
-  flip:{label:'Catalog',dir:'fr',n:28},vid:['In memory','frank-clip'],
+  flip:{label:'Catalog',dir:'fr',n:28},
   links:[['See the Frank Regan site','https://clairegilbreath7.github.io/FrankReganArt/']]},
- koji:{name:'Koji',kind:'work',card:'koji/06',line:'A social and events app connecting queer people across generations.',
-  t:{bg:'#4b2c02',ink:'#fff',logo:'#f6efe2',star:'#8be36a',fc:'#8be36a'},c:'#f6efe2',a:'#8be36a',title:'Koji',
+ koji:{name:'Koji',kind:'work',card:'koji/06',hero:'koji/app/logo',heroW:620,phone:['home','claire','lola','chat','event'],line:'A social and events app connecting queer people across generations.',
+  t:{bg:'#000',ink:'#fff',logo:'#f6efe2',star:'#8be36a',fc:'#8be36a'},c:'#f6efe2',a:'#8be36a',title:'Koji',
   tag:'A 28-year-old looking for a mentor. A 60-year-old couple looking for someone to show them the new bagel spots.',
-  meta:[['Project','Koji'],['Role','UX researcher and product designer'],['What I made','Market research, community surveys, user flows, wireframes, a style tile and app screens']],
+  meta:[['Project','Koji'],['Role','UX researcher and product designer'],['What I made','Market research, community surveys, user flows, wireframes, a style tile and app screens'],['Tools','Figma']],
   p:['The brief: build an app that benefits a community and doesn’t exist yet. I designed Koji, a social and events app that connects queer people across generations.',
      'I researched the market, surveyed the New York queer community and turned their answers into user flows. People wanted three things: video stories from queer elders, profiles to match with, and events nearby, all so they could feel more connected and less lonely.',
-     'The style tile leans on rounded edges, hand-drawn marks and flash photography, and the screens put real faces and plans first: a knitting night on Nassau Ave, a chat about Greenpoint Bagel Co.'],
-  sec:[['Interviews',['koji/02']],['Style tile',['koji/03']],['Design test',['koji/04','koji/05']]]},
- bumbershoot:{name:'Bumbershoot',kind:'work',card:'bs/05',line:'A generative logo for Seattle’s arts and music festival.',
+     'The style tile leans on rounded edges, hand-drawn marks and flash photography, and the screens put real faces and plans first: a knitting night on Nassau Ave, a chat about Greenpoint Bagel Co.']},
+ bumbershoot:{name:'Bumbershoot',kind:'work',card:'bs/05',embed:'https://claireolivia.vercel.app/GenerativeLogo/index.html',line:'A generative logo for Seattle’s arts and music festival.',
   t:{bg:'#000',ink:'#fff',logo:'#f4f1ea',star:'#8fd3ff',fc:'#b7ff00'},c:'#f4f1ea',a:'#b7ff00',title:'Bumbershoot',
   tag:'A festival named for an umbrella, in the rainiest city in America. The logo should rain.',
-  meta:[['Project','Bumbershoot generative logo redesign'],['Role','Brand designer and creative coder'],['What I made','Research, a coded generative logo, lockups, type and color system']],
+  meta:[['Project','Bumbershoot generative logo redesign'],['Role','Brand designer and creative coder'],['What I made','Research, a coded generative logo, lockups, type and color system'],['Tools','JavaScript, Adobe Illustrator']],
   p:['Bumbershoot started as Festival ’71 and took its name, old slang for umbrella, in 1973. I went back to its 70s posters and rainbow umbrellas to find what was worth keeping.',
      'The new mark is a B built from raindrops. It’s generative: the drops shift and fall into a new arrangement each time, so the logo is never quite the same twice, like weather.',
      'It locks up with a festival wordmark in Major Mono Display, in acid lime, sky blue and black, and can stand alone anywhere from a wristband to an Instagram profile.'],
   sec:[['Where it started',['bs/02']],['Exploring',['bs/03','bs/04'],1],['The system',['bs/06']],['In the wild',['bs/07']]],
   links:[['Play with the generative logo','https://claireolivia.vercel.app/GenerativeLogo/index.html']]},
- 'chez-emmeline':{name:'Chez Emmeline',kind:'work',card:'ce/card',hero:'ce/l4',line:'A hand-drawn logotype for a French bakery in New York.',
-  t:{bg:'#e2dc3c',ink:'#2a1210',logo:'#2a1210',star:'#a3221f',fc:'#e2dc3c'},c:'#2a1210',a:'#a3221f',title:'Chez Emmeline',
+ 'chez-emmeline':{name:'Chez Emmeline',kind:'work',card:'ce/card',hero:'ce2/cards',heroW:1100,line:'A hand-drawn logotype for a French bakery in New York.',
+  t:{bg:'#a3221f',ink:'#e2dc3c',logo:'#e2dc3c',star:'#e2dc3c',fc:'#a3221f'},c:'#e2dc3c',a:'#e2dc3c',title:'Chez Emmeline',
   tag:'A slice of Paris in New York, signed in the chef’s own hand.',
-  meta:[['Project','Chez Emmeline, French pastries and sweets'],['Role','Designer and illustrator'],['What I made','Logotype, illustrations, a magazine ad, an online menu, a business card and an app icon']],
+  meta:[['Project','Chez Emmeline, French pastries and sweets'],['Role','Designer and illustrator'],['What I made','Logotype, illustrations, a magazine ad, an online menu, a business card and an app icon'],['Tools','Pen and paper, Adobe Illustrator']],
   p:['Chez Emmeline is a concept bakery where old French customs meet a modern, playful kitchen. I wanted the name to look like the chef had signed it on a chalkboard.',
      'I filled sketchbook pages with studies, tested capitals, scripts and serifs, then drew a loose, slightly wobbly logotype. Mustard yellow and deep red, a running chef and a croissant carry it from a full-page ad to the online menu.'],
-  sec:[['Process',['ce/l2','ce/l3']],['In use',['ce/01','ce/02']]]},
- songbird:{name:'Songbird Lyric Book',kind:'work',card:'sb/card',line:'A typographic meditation on longing and letting go.',
+  sec:[['Logotype',['ce2/logo'],2],['Process',['ce2/sketches','ce2/options'],1],['',['ce2/chef','ce2/croissant','ce2/bow'],4],['Magazine ad',['ce2/ad'],2],['Online menu',['ce2/menu']]]},
+ songbird:{name:'Songbird Lyric Book',kind:'work',card:'sb/card',bird:1,line:'A typographic meditation on longing and letting go.',
   t:{bg:'#efe8db',ink:'#000',logo:'#2f0a19',star:'#ff6a59',fc:'#efe8db'},c:'#2f0a19',a:'#2f0a19',title:'Songbird',
   tag:'Waiting by the window: a typographic meditation on longing and letting go.',
-  meta:[['Project','Songbird lyric book'],['Role','Designer and typographer'],['What I made','A printed lyric book set from Elizabeth Moen’s “Songbird” (2022)']],
+  meta:[['Project','Songbird lyric book'],['Role','Designer and typographer'],['What I made','A printed lyric book set from Elizabeth Moen’s “Songbird” (2022)'],['Tools','Adobe InDesign']],
   p:['I took the lyrics of Elizabeth Moen’s “Songbird” and let the type act them out. Words drift apart when the song longs for someone, letters lift like wings, and “heart” scatters across the page.',
      'Script, serif and typewriter faces share each spread, with a lot of quiet white space so the book reads like a held breath. Inspired by the work of Laura Nichols.'],
-  sec:[['',['sb/01','sb/06'],1],['The spreads',['sb/02','sb/03','sb/04','sb/05']]]},
+  flip:{label:'The book',dir:'sbf',n:10,ar:2},listen:'3rWifnVv5XkZZheCuEzcON'},
  archival:{name:'Archival',kind:'work',card:'ar/06',line:'A web archive of Hilary Duff’s music videos.',
   t:{bg:'#2c25d9',ink:'#fff',logo:'#fff',star:'#ff3bd8',fc:'#ff3bd8'},c:'#fff',a:'#ff3bd8',title:'Archival',
   tag:'So yesterday, then forever. Every Hilary Duff video, 2003 to 2015, in one place.',
-  meta:[['Project','Archival'],['Role','Web designer'],['What I made','Site concept and five rounds of homepage design']],
-  p:['A website that archives Hilary Duff’s music videos by year, from “So Yesterday” and “Come Clean” in 2003 to “Sparks” in 2015.',
+  meta:[['Project','Archival'],['Role','Web designer'],['What I made','Site concept and five rounds of homepage design'],['Tools','Figma']],
+  p:['A website that archives Hilary Duff’s music videos, built in generations: I’m designing what the site would have looked like in each era of her career, from a 1997 page of underlined links to the web of today.',
      'I pushed the homepage through five directions, from a Y2K list of underlined links to blurred butterflies and electric blue, before landing on a quiet editorial cover: one close-up, a thin serif ARCHIVAL, and a film strip of every video along the bottom.'],
-  sec:[['Process',['ar/01','ar/02','ar/03'],3],['',['ar/04','ar/05'],1]]},
+  years:[['1997',['ar/01']],['2000s',['ar/02','ar/03']],['2025',['ar/04','ar/05']],['2026',['ar/06']]]},
  gorgie:{name:'Gorgie',kind:'personal',card:'gg/cans',line:'An energy drink logo and can redesign, wrapped in moiré silk.',
   t:{bg:'#7d0b10',ink:'#fff',logo:'#fff',star:'#f3b2b8',fc:'#f3b2b8'},c:'#fff',a:'#f3b2b8',title:'Gorgie',
   tag:'An energy drink that tastes like a cherry cola should look like moiré silk.',
-  meta:[['Project','Gorgie rebrand'],['Role','Brand and packaging designer'],['What I made','Logo refinement and two can designs: Cherry Cola and Strawberry Swirl']],
+  meta:[['Project','Gorgie rebrand'],['Role','Brand and packaging designer'],['What I made','Logo refinement and two can designs: Cherry Cola and Strawberry Swirl'],['Tools','Adobe InDesign, Photoshop']],
   p:['A personal redesign of Gorgie, the sparkling energy drink. The original cans are flat, friendly color; I wanted them to feel as luxurious as the name.',
      'I found the answer in antique moiré ribbon and iridescent silk, then wrapped each flavor in its own fabric, with the wordmark running tall up the can.'],
-  sec:[['The original',['gg/original','gg/back'],1],['Inspiration',['gg/moire','gg/silk'],1],['Flavors',['gg/cherry','gg/strawberry'],1]]},
- knitting:{name:'Knitting',kind:'personal',card:'knit/05',line:'My hand-knit line: mohair, silk and a lot of subway rides.',
+  sec:[['The original',['gg/original','gg/back'],1],['Moodboard',['gg/mood1','gg/mood2','https://i.pinimg.com/736x/94/f9/9b/94f99b2effd4de5d7f70850dcc301e92.jpg','https://i.pinimg.com/736x/f3/3b/05/f33b054682f80ffd1f5a9ca4ea7c639e.jpg','https://i.pinimg.com/736x/09/6e/46/096e46eccd98d74ac62b7ef67e3f7205.jpg','https://i.pinimg.com/736x/cf/5c/f4/cf5cf4595dbe66d85a4dee55984c6f26.jpg','https://i.pinimg.com/736x/dc/1b/77/dc1b77e603468db005dd30e969b7207d.jpg','https://i.pinimg.com/736x/16/1f/b0/161fb0658930480e17cd418fbd2654cb.jpg','https://i.pinimg.com/736x/ab/2a/f8/ab2af8e137a12d1e2d815662949a84ea.jpg','https://i.pinimg.com/736x/19/0f/49/190f490bb8c8495467719c06c829c384.jpg','https://i.pinimg.com/736x/98/2b/d2/982bd23cdc110a31fa8897c618201302.jpg','https://i.pinimg.com/736x/fc/b2/00/fcb200a21f2b156e4b1781ac6fec0c4f.jpg','https://i.pinimg.com/736x/2c/2a/f4/2c2af43657a100fafb0028ebcae1fad0.jpg','https://i.pinimg.com/736x/5c/47/6a/5c476a024431fb0f387a578403d031bd.jpg','https://i.pinimg.com/736x/f7/43/f5/f743f5b9dd6c0bc5763f926da1f89f7d.jpg','https://i.pinimg.com/736x/8a/a4/c8/8aa4c834606c8e87d3adff504d5e26db.jpg','https://i.pinimg.com/736x/ce/be/ad/cebead6296756b41c622073e2afd5b6f.jpg','https://i.pinimg.com/736x/91/9e/63/919e63c1c14fefd6e206c41931404aed.jpg','https://i.pinimg.com/736x/44/e1/01/44e101a7d67fde1837544bda3ce1dcf9.jpg','https://i.pinimg.com/736x/aa/65/4b/aa654b0c77585bfbd20d5108707a0e35.jpg'],6,'Moodboard images via Pinterest.'],['Inspiration',['gg/moire','gg/silk'],1],['Flavors',['gg/cherry','gg/strawberry'],1]]},
+ knitting:{name:'Knitting',kind:'personal',card:'knit/final',hero:'knit/final',heroW:1200,line:'My hand-knit line: mohair, silk and a lot of subway rides.',
   t:{bg:'#000',ink:'#fff',logo:'#fff',star:'#a9b8ff',fc:'#a9b8ff'},c:'#fff',a:'#a9b8ff',title:'Final Knit Line',
   tag:'Knit on the subway, on planes, and at the office. Mohair gets everywhere.',
-  meta:[['Project','Final Knit Line'],['Role','Designer and knitter'],['Yarn','Lana Gatto, 75% mohair, 25% silk']],
+  meta:[['Project','Final Knit Line'],['Role','Designer and knitter'],['Yarn','Lana Gatto, 75% mohair, 25% silk'],['Tools','5 mm circular needles']],
   p:['A small line of hand-knit pieces, sketched first as “Donna Lynn Knits” and narrowed down to three: a sheer pink off-the-shoulder top with ribbon ties, a mauve shell and a cream knit.',
      'Gauge swatch: a size 8 (5 mm), 16-inch circular needle, 5.5 stitches per inch, 210 stitches cast on.'],
-  sec:[['Sketches',['knit/02','knit/03'],1],['Moodboard',['knit/04']],['In progress',['knit/06','knit/07']]]},
- sewing:{name:'Sewing',kind:'personal',card:'sew/02',line:'An Anne Klein skirt, taken apart and remade in wool.',
+  sec:[['Sketches',['knit/x/sketch1','knit/x/sketch2']],['Moodboard',['knit/x/04']],['In progress',['knit/x/06','knit/x/07']]]},
+ sewing:{name:'Sewing',kind:'personal',card:'sew/x/front',hero:'',line:'An Anne Klein skirt, taken apart and remade in wool.',
   t:{bg:'#522226',ink:'#fff',logo:'#fff',star:'#c4e2ea',fc:'#c4e2ea'},c:'#fff',a:'#c4e2ea',title:'Final Skirt',
   tag:'A thrifted skirt, picked apart seam by seam and rebuilt as my own.',
-  meta:[['Project','Final Skirt'],['Role','Designer, pattern maker and sewist'],['What I made','A pattern drafted from a vintage skirt, a muslin and the final skirt in black wool']],
+  meta:[['Project','Final Skirt'],['Role','Designer, pattern maker and sewist'],['What I made','A pattern drafted from a vintage skirt, a muslin and the final skirt in black wool'],['Tools','Sewing machine, muslin, pattern paper']],
   p:['I found an old Anne Klein skirt on Depop and took it apart piece by piece, using it to draft my own pattern for a high yoke and a handkerchief hem that falls into points.',
      'I cut and fitted a muslin first, fixed what didn’t sit right, then recreated the skirt in a black wool.'],
-  sec:[['Drawing the pattern',['sew/03','sew/04'],1],['The muslin',['sew/05']],['Finished: muslin and wool',['sew/06'],2]]},
- buttons:{name:'Gift Buttons',kind:'personal',card:'bt/02',line:'Custom award buttons for the people I love.',
+  sec:[['The original',['sew/x/model'],2],['Back and front',['sew/x/back','sew/x/front'],1],['Drawing the pattern',['sew/x/ruler','sew/x/marking','sew/x/cutting'],3],['The muslin',['sew/x/muslin-back','sew/x/muslin-front'],1],['Finished: muslin and wool',['sew/06'],2]]},
+ buttons:{name:'Gift Buttons',kind:'personal',card:'bt/mock',hero:'bt/mock',line:'Custom award buttons for the people I love.',
   t:{bg:'#f3d9e4',ink:'#2f0a19',logo:'#2f0a19',star:'#c8102e',fc:'#f3d9e4'},c:'#2f0a19',a:'#c8102e',title:'Gift Buttons',
   tag:'#1 girlfriend. Most philosophical. Engineer chic. Everyone gets an award.',
-  meta:[['Project','Gift buttons'],['Role','Designer'],['What I made','Personalized award buttons, designed and hand-pressed']],
+  meta:[['Project','Gift buttons'],['Role','Designer'],['What I made','Personalized award buttons, designed and hand-pressed'],['Tools','Adobe Illustrator, button press']],
   p:['Little awards for friends and family, each one an inside joke: “#1 sweetheart,” “analog enthusiast,” “most forgetful,” “return to sender.” Designed as print-ready sheets and pressed into real buttons.'],
   sec:[['The sheets',['bt/01','bt/02'],1],['At the press',['bt/03'],2],['Worn',['bt/05','bt/06'],1]]},
+ tumblr:{name:'Rediscovering My Tumblr',kind:'personal',card:'th-tumblr',hero:'',
+  t:{bg:'#f4efe6',ink:'#1c1c1c',logo:'#1c1c1c',star:'#ff6a59',fc:'#f4efe6'},c:'#1c1c1c',a:'#1c1c1c',title:'Rediscovering My Tumblr',
+  tag:'Photos I took between 2014 and 2018, found again.',
+  meta:[['Posted','Dec 17, 2026'],['From','<a href="https://claireoliviasworld.tumblr.com/" target="_blank" rel="noopener">know. on Tumblr</a>'],['Shot','Texas, Hawaii, San Francisco and the coast, 2014–2018']],
+  /* Write more here: each string in p is a paragraph */
+  p:['I found my old Tumblr, <i>know.</i>, where I posted my photos from 2014 to 2018. A few still feel like me.'],
+  photos:[["", "Feb 6, 2018", "img/p/tb/001.webp"], ["city dream", "Feb 6, 2018", "img/p/tb/002.webp"], ["lines", "Feb 6, 2018", "img/p/tb/003.webp"], ["curious", "Feb 6, 2018", "img/p/tb/004.webp"], ["", "Feb 6, 2018", "img/p/tb/005.webp"], ["lights", "Feb 6, 2018", "img/p/tb/006.webp"], ["seaweed", "Feb 6, 2018", "img/p/tb/007.webp"], ["waves", "Feb 6, 2018", "img/p/tb/008.webp"], ["waves", "Feb 6, 2018", "img/p/tb/009.webp"], ["splash", "Feb 6, 2018", "img/p/tb/010.webp"], ["beach bum", "Feb 6, 2018", "img/p/tb/011.webp"], ["beach bum", "Feb 6, 2018", "img/p/tb/012.webp"], ["cheers", "Feb 6, 2018", "img/p/tb/013.webp"], ["sunkissed", "Feb 6, 2018", "img/p/tb/014.webp"], ["sunkissed", "Feb 6, 2018", "img/p/tb/015.webp"], ["sunkissed", "Feb 6, 2018", "img/p/tb/016.webp"], ["sunkissed", "Feb 6, 2018", "img/p/tb/017.webp"], ["joy ride", "Mar 16, 2017", "img/p/tb/018.webp"], ["", "Mar 16, 2017", "img/p/tb/019.webp"], ["", "Mar 16, 2017", "img/p/tb/020.webp"], ["", "Mar 16, 2017", "img/p/tb/021.webp"], ["", "Mar 16, 2017", "img/p/tb/022.webp"], ["", "Mar 16, 2017", "img/p/tb/023.webp"], ["", "Mar 16, 2017", "img/p/tb/024.webp"], ["", "Mar 16, 2017", "img/p/tb/025.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/026.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/027.webp"], ["", "Mar 16, 2017", "img/p/tb/028.webp"], ["", "Mar 16, 2017", "img/p/tb/029.webp"], ["", "Mar 16, 2017", "img/p/tb/030.webp"], ["", "Mar 16, 2017", "img/p/tb/031.webp"], ["", "Mar 16, 2017", "img/p/tb/032.webp"], ["", "Mar 16, 2017", "img/p/tb/033.webp"], ["", "Mar 16, 2017", "img/p/tb/034.webp"], ["", "Mar 16, 2017", "img/p/tb/035.webp"], ["", "Mar 16, 2017", "img/p/tb/036.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/037.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/038.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/039.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/040.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/041.webp"], ["shadows", "Mar 16, 2017", "img/p/tb/042.webp"], ["shadows", "Mar 16, 2017", "img/p/tb/043.webp"], ["", "Mar 16, 2017", "img/p/tb/044.webp"], ["", "Mar 16, 2017", "img/p/tb/045.webp"], ["", "Mar 16, 2017", "img/p/tb/046.webp"], ["", "Mar 16, 2017", "img/p/tb/047.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/048.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/049.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/050.webp"], ["sfmoma", "Mar 16, 2017", "img/p/tb/051.webp"], ["japanese tea garden", "Mar 16, 2017", "img/p/tb/052.webp"], ["japanese tea garden", "Mar 16, 2017", "img/p/tb/053.webp"], ["japanese tea garden", "Mar 16, 2017", "img/p/tb/054.webp"], ["japanese tea garden", "Mar 16, 2017", "img/p/tb/055.webp"], ["japanese tea garden", "Mar 16, 2017", "img/p/tb/056.webp"], ["views", "Mar 16, 2017", "img/p/tb/057.webp"], ["views", "Mar 16, 2017", "img/p/tb/058.webp"], ["sf", "Mar 16, 2017", "img/p/tb/059.webp"], ["floating", "Mar 16, 2017", "img/p/tb/060.webp"], ["sf alleyway", "Mar 16, 2017", "img/p/tb/061.webp"], ["", "Mar 16, 2017", "img/p/tb/062.webp"], ["", "Mar 16, 2017", "img/p/tb/063.webp"], ["", "Mar 16, 2017", "img/p/tb/064.webp"], ["cinema", "Mar 16, 2017", "img/p/tb/065.webp"], ["cinema", "Mar 16, 2017", "img/p/tb/066.webp"], ["green screen", "Mar 16, 2017", "img/p/tb/067.webp"], ["green screen", "Mar 16, 2017", "img/p/tb/068.webp"], ["green screen", "Mar 16, 2017", "img/p/tb/069.webp"], ["green screen", "Mar 16, 2017", "img/p/tb/070.webp"], ["green screen", "Mar 16, 2017", "img/p/tb/071.webp"], ["green screen", "Mar 16, 2017", "img/p/tb/072.webp"], ["", "Mar 16, 2017", "img/p/tb/073.webp"], ["", "Mar 16, 2017", "img/p/tb/074.webp"], ["japanese tea garden", "Mar 16, 2017", "img/p/tb/075.webp"], ["japanese tea garden", "Mar 16, 2017", "img/p/tb/076.webp"], ["japanese tea garden", "Mar 16, 2017", "img/p/tb/077.webp"], ["deep sea", "Mar 16, 2017", "img/p/tb/078.webp"], ["deep sea", "Mar 16, 2017", "img/p/tb/079.webp"], ["architecture", "Mar 16, 2017", "img/p/tb/080.webp"], ["architecture", "Mar 16, 2017", "img/p/tb/081.webp"], ["city", "Mar 16, 2017", "img/p/tb/082.webp"], ["city", "Mar 16, 2017", "img/p/tb/083.webp"], ["city", "Mar 16, 2017", "img/p/tb/084.webp"], ["city", "Mar 16, 2017", "img/p/tb/085.webp"], ["pink", "Mar 16, 2017", "img/p/tb/086.webp"], ["pink", "Mar 16, 2017", "img/p/tb/087.webp"], ["glowing faces", "Mar 16, 2017", "img/p/tb/088.webp"], ["glowing faces", "Mar 16, 2017", "img/p/tb/089.webp"], ["glowing faces", "Mar 16, 2017", "img/p/tb/090.webp"], ["animals", "Mar 16, 2017", "img/p/tb/091.webp"], ["animals", "Mar 16, 2017", "img/p/tb/092.webp"], ["animals", "Mar 16, 2017", "img/p/tb/093.webp"], ["n e o n", "Mar 16, 2017", "img/p/tb/094.webp"], ["n e o n", "Mar 16, 2017", "img/p/tb/095.webp"], ["n e o n", "Mar 16, 2017", "img/p/tb/096.webp"], ["n e o n", "Mar 16, 2017", "img/p/tb/097.webp"], ["jellyfish", "Mar 16, 2017", "img/p/tb/098.webp"], ["jellyfish", "Mar 16, 2017", "img/p/tb/099.webp"], ["jellyfish", "Mar 16, 2017", "img/p/tb/100.webp"], ["she’s a star", "Mar 16, 2017", "img/p/tb/101.webp"], ["she’s a star", "Mar 16, 2017", "img/p/tb/102.webp"], ["she’s a star", "Mar 16, 2017", "img/p/tb/103.webp"], ["she’s a star", "Mar 16, 2017", "img/p/tb/104.webp"], ["tiny garden", "Mar 16, 2017", "img/p/tb/105.webp"], ["tiny garden", "Mar 16, 2017", "img/p/tb/106.webp"], ["tiny garden", "Mar 16, 2017", "img/p/tb/107.webp"], ["butterfly garden", "Mar 16, 2017", "img/p/tb/108.webp"], ["butterfly garden", "Mar 16, 2017", "img/p/tb/109.webp"], ["butterfly garden", "Mar 16, 2017", "img/p/tb/110.webp"], ["sf views", "Mar 16, 2017", "img/p/tb/111.webp"], ["sf views", "Mar 16, 2017", "img/p/tb/112.webp"], ["sf views", "Mar 16, 2017", "img/p/tb/113.webp"], ["sf views", "Mar 16, 2017", "img/p/tb/114.webp"], ["sf views", "Mar 16, 2017", "img/p/tb/115.webp"], ["sf views", "Mar 16, 2017", "img/p/tb/116.webp"], ["sf views", "Mar 16, 2017", "img/p/tb/117.webp"], ["sf views", "Mar 16, 2017", "img/p/tb/118.webp"], ["people & art", "Mar 16, 2017", "img/p/tb/119.webp"], ["people & art", "Mar 16, 2017", "img/p/tb/120.webp"], ["people & art", "Mar 16, 2017", "img/p/tb/121.webp"], ["people & art", "Mar 16, 2017", "img/p/tb/122.webp"], ["people & art", "Mar 16, 2017", "img/p/tb/123.webp"], ["people & art", "Mar 16, 2017", "img/p/tb/124.webp"], ["people & art", "Mar 16, 2017", "img/p/tb/125.webp"], ["", "Mar 16, 2017", "img/p/tb/126.webp"], ["", "Mar 16, 2017", "img/p/tb/127.webp"], ["", "Mar 16, 2017", "img/p/tb/128.webp"], ["", "Mar 16, 2017", "img/p/tb/129.webp"], ["", "Mar 16, 2017", "img/p/tb/130.webp"], ["", "Mar 16, 2017", "img/p/tb/131.webp"], ["", "Mar 16, 2017", "img/p/tb/132.webp"], ["", "Mar 16, 2017", "img/p/tb/133.webp"], ["butterflies", "Mar 16, 2017", "img/p/tb/134.webp"], ["little people", "Jan 24, 2017", "img/p/tb/135.webp"], ["", "Jan 24, 2017", "img/p/tb/136.webp"], ["", "Jan 24, 2017", "img/p/tb/137.webp"], ["", "Jan 24, 2017", "img/p/tb/138.webp"], ["f o g", "Mar 3, 2015", "img/p/tb/139.webp"], ["", "Mar 2, 2015", "img/p/tb/140.webp"], ["", "Mar 1, 2015", "img/p/tb/141.webp"], ["w a v e s", "Feb 25, 2015", "img/p/tb/142.webp"], ["x o x o", "Feb 19, 2015", "img/p/tb/143.webp"], ["x o x o", "Feb 19, 2015", "img/p/tb/144.webp"], ["c l e a n. u p.", "Feb 19, 2015", "img/p/tb/145.webp"], ["", "Feb 19, 2015", "img/p/tb/146.webp"], ["", "Feb 19, 2015", "img/p/tb/147.webp"], ["", "Feb 7, 2015", "img/p/tb/148.webp"], ["f a n c y s o a p", "Jan 6, 2015", "img/p/tb/149.webp"], ["", "Jan 4, 2015", "img/p/tb/150.webp"], ["", "Jan 4, 2015", "img/p/tb/151.webp"], ["b o e r n e , t x", "Dec 31, 2014", "img/p/tb/152.webp"], ["g o o d b y e 2 0 1 4", "Dec 31, 2014", "img/p/tb/153.webp"], ["H T X", "Dec 31, 2014", "img/p/tb/154.webp"], ["H T X", "Dec 31, 2014", "img/p/tb/155.webp"], ["", "Dec 27, 2014", "img/p/tb/156.webp"], ["", "Dec 27, 2014", "img/p/tb/157.webp"], ["", "Dec 27, 2014", "img/p/tb/158.webp"], ["the dog in the window", "Dec 26, 2014", "img/p/tb/159.webp"], ["Merry Christmas !", "Dec 25, 2014", "img/p/tb/160.webp"], ["", "Dec 22, 2014", "img/p/tb/161.webp"], ["", "Dec 22, 2014", "img/p/tb/162.webp"], ["", "Dec 22, 2014", "img/p/tb/163.webp"], ["", "Dec 22, 2014", "img/p/tb/164.webp"], ["", "Dec 22, 2014", "img/p/tb/165.webp"], ["", "Dec 22, 2014", "img/p/tb/166.webp"], ["", "Dec 22, 2014", "img/p/tb/167.webp"], ["", "Dec 22, 2014", "img/p/tb/168.webp"], ["", "Dec 22, 2014", "img/p/tb/169.webp"], ["grass in the cracks", "Dec 22, 2014", "img/p/tb/170.webp"], ["", "Dec 22, 2014", "img/p/tb/171.webp"], ["", "Dec 22, 2014", "img/p/tb/172.webp"], ["", "Dec 22, 2014", "img/p/tb/173.webp"], ["", "Dec 22, 2014", "img/p/tb/174.webp"], ["", "Dec 22, 2014", "img/p/tb/175.webp"], ["yo homedogg !", "Dec 22, 2014", "img/p/tb/176.webp"], ["", "Dec 22, 2014", "img/p/tb/177.webp"], ["", "Dec 22, 2014", "img/p/tb/178.webp"], ["", "Dec 22, 2014", "img/p/tb/179.webp"], ["", "Dec 21, 2014", "img/p/tb/180.webp"], ["", "Dec 21, 2014", "img/p/tb/181.webp"], ["", "Dec 21, 2014", "img/p/tb/182.webp"], ["", "Nov 28, 2014", "img/p/tb/183.webp"], ["", "Nov 27, 2014", "img/p/tb/184.webp"], ["H T X", "Nov 27, 2014", "img/p/tb/185.webp"], ["", "Nov 27, 2014", "img/p/tb/186.webp"], ["", "Nov 27, 2014", "img/p/tb/187.webp"], ["", "Nov 27, 2014", "img/p/tb/188.webp"], ["lasko fan", "Aug 24, 2014", "img/p/tb/189.webp"], ["little america", "Aug 24, 2014", "img/p/tb/190.webp"], ["", "Aug 24, 2014", "img/p/tb/191.webp"], ["", "Aug 24, 2014", "img/p/tb/192.webp"], ["", "Aug 24, 2014", "img/p/tb/193.webp"], ["", "Aug 24, 2014", "img/p/tb/194.webp"], ["", "Aug 24, 2014", "img/p/tb/195.webp"], ["", "Aug 24, 2014", "img/p/tb/196.webp"], ["", "Aug 24, 2014", "img/p/tb/197.webp"], ["", "Aug 24, 2014", "img/p/tb/198.webp"], ["", "Aug 24, 2014", "img/p/tb/199.webp"], ["", "Aug 24, 2014", "img/p/tb/200.webp"], ["", "Aug 24, 2014", "img/p/tb/201.webp"], ["", "Aug 24, 2014", "img/p/tb/202.webp"], ["", "Aug 24, 2014", "img/p/tb/203.webp"], ["", "Aug 24, 2014", "img/p/tb/204.webp"], ["the end.", "Aug 24, 2014", "img/p/tb/205.webp"], ["", "Aug 24, 2014", "img/p/tb/206.webp"], ["", "Aug 24, 2014", "img/p/tb/207.webp"], ["kauai // kalalau", "Jul 20, 2014", "img/p/tb/208.webp"], ["road to hana", "Jul 20, 2014", "img/p/tb/209.webp"], ["my little ballerinas", "Jul 11, 2014", "img/p/tb/210.webp"], ["rain on the Kalalau", "Jul 11, 2014", "img/p/tb/211.webp"], ["", "Jul 11, 2014", "img/p/tb/212.webp"], ["", "Jul 11, 2014", "img/p/tb/213.webp"], ["", "Jul 11, 2014", "img/p/tb/214.webp"], ["", "Jul 11, 2014", "img/p/tb/215.webp"], ["", "Jul 11, 2014", "img/p/tb/216.webp"], ["pipiwai trail", "Jun 27, 2014", "img/p/tb/217.webp"], ["", "Jun 27, 2014", "img/p/tb/218.webp"], ["", "Jun 10, 2014", "img/p/tb/219.webp"], ["", "Jun 10, 2014", "img/p/tb/220.webp"], ["Honua Kai", "Jun 6, 2014", "img/p/tb/221.webp"], ["waterfall", "Jun 6, 2014", "img/p/tb/222.webp"], ["sand quality 100%", "Jun 6, 2014", "img/p/tb/223.webp"], ["", "Jun 1, 2014", "img/p/tb/224.webp"], ["", "Jun 1, 2014", "img/p/tb/225.webp"], ["", "Jun 1, 2014", "img/p/tb/226.webp"], ["", "Jun 1, 2014", "img/p/tb/227.webp"], ["", "Jun 1, 2014", "img/p/tb/228.webp"], ["", "Apr 23, 2014", "img/p/tb/229.webp"], ["", "Apr 23, 2014", "img/p/tb/230.webp"], ["", "Apr 23, 2014", "img/p/tb/231.webp"], ["", "Apr 23, 2014", "img/p/tb/232.webp"], ["", "Apr 23, 2014", "img/p/tb/233.webp"], ["", "Apr 23, 2014", "img/p/tb/234.webp"], ["", "Apr 23, 2014", "img/p/tb/235.webp"], ["", "Apr 23, 2014", "img/p/tb/236.webp"], ["", "Apr 23, 2014", "img/p/tb/237.webp"], ["", "Apr 23, 2014", "img/p/tb/238.webp"]]},
  branding:{name:'Personal Branding',kind:'personal',card:'br/01',line:'A hand-drawn logotype for me.',
   t:{bg:'#efe8db',ink:'#000',logo:'#2f0a19',star:'#ff6a59',fc:'#efe8db'},c:'#2f0a19',a:'#0000ff',title:'Personal Branding',
   tag:'New York City designer with a love of all things beautiful. Let’s watch a movie together and play on Adobe.',
-  meta:[['Project','Claire Gilbreath'],['Role','Designer'],['What I made','A drawn logotype and calling card']],
+  meta:[['Project','Claire Gilbreath'],['Role','Designer'],['What I made','A drawn logotype and calling card'],['Tools','Figma']],
   p:['A tall, hairline logotype drawn letter by letter, with a curl in the G, set over a typewriter line for the details.'],
-  sec:[['',['br/01']]]}
+  social:'br/01',socialFirst:1,
+  sec:[['Business card',['br/mock']]]}
 };
 const T={
  home:{bg:'#efe8db',ink:'#000',logo:'#2f0a19',star:'#ff6a59',fc:'#efe8db'},
- work:{bg:'#2f0a19',ink:'#fff',logo:'#fff',star:'#d6f04a',fc:'#d6f04a'},
+ work:{bg:'#0000ff',ink:'#fff',logo:'#fff',star:'#d6f04a',fc:'#d6f04a'},
  about:{bg:'#efe8db',ink:'#000',logo:'#2f0a19',star:'#2dcd10',fc:'#efe8db'},
  'southern-fruit':{bg:'#f08630',ink:'#000',logo:'#2a1210',star:'#4b1d6b',fc:'#f08630'},
  matrixarchy:{bg:'#2dcd10',ink:'#000',logo:'#000',star:'#0000ff',fc:'#2dcd10'},
@@ -259,7 +269,7 @@ const vid=(name,poster,cls='',snd=true)=>`<div class="vd fill ${cls}" style="pos
 const gif=(name,still)=>`<img class="fill" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="media/${name}.gif" alt="" onerror="this.onerror=null;this.src='img/${still}.webp'">`;
 const pretty=(k)=>`<div class="pp fill" style="--k:${k};position:absolute;inset:0">${[['pretty',38,6],['pretty',6,22],['be',30,38],['pretty',30,50],['pretty',-6,72]].map((w,i)=>`<span style="left:${w[1]}%;top:${w[2]}%;animation-delay:${i*.55}s">${w[0]}</span>`).join('')}</div>`;
 
-const lock=(o)=>`<section class="lk" style="--lc:${o.c};--la:${o.a}"><p class="tag">${o.tag}</p><div class="rule"></div><dl>${o.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl><div class="tx">${o.p.map(p=>`<p>${p}</p>`).join('')}</div></section>`;
+const lock=(o)=>`<section class="lk" style="--lc:${o.c};--la:${o.a}"><p class="tag">${o.tag}</p><div class="rule"></div><dl>${o.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl><div class="tx">${(o.all?o.p:o.p.slice(0,1)).map(p=>`<p>${p}</p>`).join('')}</div></section>`;
 /* ---------- pages ---------- */
 const P={};
 P.home=()=>{
@@ -276,35 +286,36 @@ P.home=()=>{
  return `<section class="home">${stage(pieces,20)}<p class="bio">I am a <b>New York-based designer</b> interested in people, culture, and the worlds we build around ourselves. Moving between Texas, Seattle, and New York has shaped the way I see design as an expression of identity, community, and place. My work draws from photography, film, storytelling, and visual culture, exploring the intersection of design, art, and everyday life. I am especially interested in creating thoughtful identities and visual experiences that bring a personality, story, or idea to life.</p></section>`;
 };
 
+const SH={'southern-fruit':'Zines, objects and a website on queer Southern life.','matrixarchy':'Identity and art book for a Cyberfeminism show.','beauty-meditation':'Motion posters on pretty and ugly.','record-label':'A 1960s record label, reimagined.','all-the-things-she-said':'A kinetic type lyric video.','the-loneliest-generation':'A book and websites on loneliness.','frank-regan':'Identity and catalog for a painter’s first show.','koji':'A social app connecting generations.','bumbershoot':'A generative festival logo.','chez-emmeline':'A hand-drawn bakery logotype.','songbird':'A typographic lyric book.','archival':'A web archive of music videos.','gorgie':'An energy drink rebrand.','knitting':'My hand-knit line.','sewing':'A thrifted skirt, remade in wool.','buttons':'Custom award buttons.','branding':'A logotype for me.','tumblr':'Old photos, found again.'};
 P.work=()=>{
  const cards=[
-  ['southern-fruit','#f08630','#2a1210','sf-covers','Four zines, buttons, stash boxes and a website on what Southern culture and queer life have in common.'],
-  ['matrixarchy','#2dcd10','#0000ff','m-585','Exhibition identity, art book, billboards, merch and social for a show on 1990s Cyberfeminism.'],
-  ['beauty-meditation','#0a0a0a','#fbbdbe','beauty-card','Three After Effects motion posters on the contrast between pretty and ugly, projected in public.'],
-  ['record-label','#f92d32','#d6f04a','r-380','A 1960s Paramount record label reimagined for a modern audience: identity, campaign and merch.'],
-  ...Object.entries(XP).filter(([,v])=>v.kind==='work').map(([k,v])=>[k,'','',v.card,v.line])
+  ['southern-fruit','#f08630','#2a1210','sf-zine','Four zines, buttons, stash boxes and a website on what Southern culture and queer life have in common.'],
+  ['matrixarchy','#2dcd10','#0000ff','m-585','','','top'],
+  ['beauty-meditation','#0a0a0a','#fbbdbe','p-339','Three After Effects motion posters on the contrast between pretty and ugly, projected in public.'],
+  ['record-label','#f92d32','#d6f04a','record-card','A 1960s Paramount record label reimagined for a modern audience: identity, campaign and merch.'],
+  ...Object.entries(XP).filter(([,v])=>v.kind==='work').map(([k,v])=>[k,'','',v.card,''])
  ];
- const pers=Object.entries(XP).filter(([,v])=>v.kind==='personal').map(([k,v])=>[k,'','',v.card,v.line]);
- const tile=c=>`<a class="tile" href="#${c[0]}"><div class="im"><img src="img/${c[3].includes('/')?'p/'+c[3]:c[3]}.webp" alt="" loading="lazy"></div><div class="tx"><h2>${NAMES[c[0]]}</h2><p>${c[4]}</p></div></a>`;
+ const pers=Object.entries(XP).filter(([,v])=>v.kind==='personal').map(([k,v])=>[k,'','',v.card,'']);
+ const TH=['southern-fruit','matrixarchy','beauty-meditation','record-label','all-the-things-she-said','the-loneliest-generation','frank-regan','koji','bumbershoot','chez-emmeline','songbird','archival','gorgie','knitting','sewing','buttons','branding','tumblr'];
+ const tile=c=>`<a class="tile" href="#${c[0]}"><div class="im"><img src="${TH.includes(c[0])?`img/th/${c[0]}.webp`:c[3]}" alt="" loading="lazy"></div><div class="tx"><h2>${NAMES[c[0]]}</h2><p>${SH[c[0]]||''}</p></div></a>`;
  return `<style>
-.wk{max-width:1180px;margin:0 auto;padding:calc(170*var(--u)) max(20px,4vw) 90px;border-bottom:1px solid rgba(255,255,255,.18)}
+.wk{max-width:1180px;margin:0 auto;padding:calc(170*var(--u)) max(20px,4vw) 90px}
 .wk h1{font:italic 700 clamp(48px,7.8vw,100px)/1 "Inria Serif",serif;letter-spacing:-.07em;color:#fff;margin:0 0 40px;text-align:center}
 .wk .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
-.wk .tile{color:#fff;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
-.wk .tile:hover{transform:translateY(-10px)}
-.wk .tile .im{aspect-ratio:4/3;overflow:hidden}.wk .tile img{width:100%;height:100%;object-fit:cover}
+.wk .tile{color:#fff;display:block}
+.wk .tile .im{aspect-ratio:4/3;overflow:hidden}.wk .tile img{width:100%;height:100%;object-fit:cover;display:block}
 .wk .tile .tx{padding:16px 0 0}
 .wk .tile h2{font:italic 700 26px/1.05 "Inria Serif",serif;letter-spacing:-.04em;margin:0 0 8px}
 .wk .tile p{margin:0;font-size:16px;line-height:1.4}
 @media(max-width:700px){.wk{padding-top:20px}}
-.wk h3{font:italic 700 clamp(34px,4.6vw,56px)/1 "Inria Serif",serif;letter-spacing:-.06em;color:#fff;margin:clamp(80px,10vw,140px) 0 12px;text-align:center}
+.wk h3{font:italic 700 clamp(34px,4.6vw,56px)/1 "Inria Serif",serif;letter-spacing:-.06em;color:#fff;margin:clamp(80px,10vw,140px) 0 36px;text-align:center}
 .wk .sub{text-align:center;margin:0 0 36px;font-size:17px;color:var(--plum)}
-</style><section class="wk"><h1>Work</h1><div class="g">${cards.map(tile).join('')}</div><h3>Personal</h3><p class="sub">Things I make for the love of it.</p><div class="g">${pers.map(tile).join('')}</div></section>`;
+</style><section class="wk"><h1>Work</h1><div class="g">${cards.map(tile).join('')}</div><h3>What I’m up to…</h3><div class="g">${pers.map(tile).join('')}</div></section>`;
 };
 
 const SPREADS=[[null,585],[595,594],[597,596],[598,599],[603,602],[605,604],[607,606],[609,608],[611,610],[613,612],[623,624],[601,600],[615,614],[616,null]];
 const FLIPCSS=`<style>
-.bv{max-width:1000px;margin:0 auto;user-select:none;outline:none}
+.bv{max-width:1500px;margin:0 auto;user-select:none;outline:none}
 .bv .sp{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:var(--ar,1.55);perspective:2600px}
 .bv .pg{position:relative;overflow:hidden;background:#111;box-shadow:0 26px 40px -24px rgba(0,0,0,.55)}
 .bv .pg.e{background:none!important;box-shadow:none}
@@ -368,7 +379,7 @@ function bindBook(){
  bindZines();
 }
 P.matrixarchy=()=>{
- const pg=[[595,182,2943,474,612],[594,656,2945,479,610],[597,113,3555,445,547],[596,558,3555,427,547],[598,209,4102,462,598],[599,670,4102,465,598],[603,113,4686,428,538],[602,541,4688,420,536],[605,344,5224,380,496],[604,724,5224,393,496],[607,124,5720,432,548],[606,555,5720,430,549],[609,250,6269,434,564],[608,685,6269,432,565],[611,137,6833,436,548],[610,561,6833,424,548],[613,333,7383,388,504],[612,722,7383,392,505],[623,109,7879,420,542],[624,504,7881,417,540],[601,333,8421,389,503],[600,722,8421,392,503],[615,185,8924,397,516],[614,583,8924,402,517],[616,507,9484,300,390]];
+ const pg=[[595,182,2943,477,612],[594,656,2945,479,610],[597,113,3555,448,547],[596,558,3555,427,547],[598,209,4102,465,598],[599,670,4102,465,598],[603,113,4686,431,538],[602,541,4688,420,536],[605,344,5224,383,496],[604,724,5224,393,496],[607,124,5720,435,548],[606,555,5720,430,549],[609,250,6269,437,564],[608,685,6269,432,565],[611,137,6833,436,548],[610,561,6833,424,548],[613,333,7383,391,504],[612,722,7383,392,505],[623,109,7879,420,542],[624,504,7881,417,540],[601,333,8421,392,503],[600,722,8421,392,503],[615,185,8924,400,516],[614,583,8924,402,517],[616,507,9484,300,390]];
  const hero=[I('m-macbook',0,126,1280,1003,{alt:'Matrixarchy website on a laptop'}),H(vid('matrixarchy-website','m-screen','crt',false),175,222,932,529)];
  const it=[
   I('m-585',421,2431,402,519,{alt:'Book cover'}),
@@ -382,7 +393,7 @@ P.matrixarchy=()=>{
  ];
  return stage(hero,10,0,'hero')+lock({c:'#2f0a19',a:'#0000ff',
   tag:'Before the internet was a feed, it was a frontier, and cyberfeminists were writing its rules.',
-  meta:[['Project','Matrixarchy'],['Role','Curator, creative director and designer'],['What I made','Exhibition concept, visual identity, 27-page art book, website, billboards, social campaign, merch line']],
+  meta:[['Project','Matrixarchy'],['Role','Curator, creative director and designer'],['What I made','Exhibition concept, visual identity, 27-page art book, website, billboards, social campaign, merch line'],['Tools','Adobe InDesign, Photoshop']],
   p:['Matrixarchy is an exhibition I conceived, curated and branded around 1990s Cyberfeminism: the artists, writers and thinkers who treated brand-new technology as a place for feminist experimentation, critique and play.',
      'I started in the archive. VNS Matrix, Mez Breeze, Linda Dement, Nancy Paterson and Cyberrag set the rules with their own language, so the identity borrows it: glitchy pixel type, acid green on screen blue, and a raised middle finger that became the show’s mark.',
      'From there I built the whole world around the show. One loud, defiant voice runs through the art book, the website, billboards across the city, a social campaign and a merch line you would actually wear.']})+book()+stage(it,90,2380);
@@ -398,29 +409,27 @@ P['beauty-meditation']=()=>{
  ];
  return stage(hero,10,0,'hero')+lock({c:'#fbbdbe',a:'#d6f04a',
   tag:'Act pretty. Be pretty. Pretty, pretty, pretty, until the word stops meaning anything.',
-  meta:[['Project','Beauty Meditation'],['Role','Creative director, designer and motion designer'],['What I made','Three motion posters in After Effects, public projections, subway poster campaign']],
+  meta:[['Project','Beauty Meditation'],['Role','Creative director, designer and motion designer'],['What I made','Three motion posters in After Effects, public projections, subway poster campaign'],['Tools','Adobe After Effects, Illustrator']],
   p:['A motion poster series built on one contrast: pretty and ugly. As a woman, I’m expected to look pretty or to be chasing it, so I made posters that repeat that demand until it sounds as exhausting as it is.',
      'The concept comes from feminist thinking on beauty: <i>The Beauty Myth</i>, body neutrality, body positivity, and the unpaid <i>aesthetic labor</i> of dieting, makeup and surgery that women are expected to perform.',
      'I designed and animated all three posters, then took them off the screen and projected them in public. The script lettering drifts across walls and windows like a whisper you can’t shake.']})+stage(it,90,1240);
 };
 
 P['record-label']=()=>{
- const hero=[X('Record Label Identity',240,184,800,'ttl sm',{c:'#d6f04a'}),I('r-371',321,290,637,756,{alt:'Original Paramount label'})];
+ const hero=[X('Record Label Identity',240,184,800,'ttl sm',{c:'#d6f04a'}),H(`<img src="img/m-macbook.webp" alt="" style="position:absolute;left:7.45%;width:85.16%;height:100%">`,0,300,1280,853),H(vid('record-identity','r-396'),249,381,783,441)];
  const it=[
-  X('Old Label',182,1050,250,'lbl',{c:'#2f0a19'}),I('r-373',407,1135,387,456),
-  X('Identity Video',172,1692,300,'lbl',{c:'#2f0a19'}),
-  H(`<img src="img/m-macbook.webp" alt="" style="position:absolute;left:7.45%;width:85.16%;height:100%">`,72,1761,1136,757),
-  H(vid('record-identity','r-396'),293,1833,695,391),
-  H(vid('record-subway','r-378'),138,2570,1004,564),I('r-380',138,3176,1004,668,{alt:'Billboard'}),
-  X('Socials',180,3886,250,'lbl',{c:'#2f0a19'}),
-  I('m-630',578,3875,360,721),I('r-383',612,3998,243,36),I('r-384',342,3975,236,485),I('r-385',353,3980,214,472),H(vid('record-insta','r-386','',false),618,4021,232,429),I('r-387',612,4424,238,73),
-  X('Merch',180,4548,250,'lbl',{c:'#2f0a19'}),
-  I('r-390',511,4609,769,548,{k:'hz'}),I('r-391',361,4875,561,561,{k:'hz'}),I('r-392',0,4753,559,559,{k:'hz'}),I('r-393',235,4596,560,560,{k:'hz'}),
-  H(vid('record-summary','r-396'),163,5413,953,536)
+  X('New Label',182,1050,250,'lbl',{c:'#2f0a19'}),I('r-371',321,1135,637,756,{alt:'New Paramount label'}),
+  X('Old Label',182,1950,250,'lbl',{c:'#2f0a19'}),I('r-373',407,2035,387,456),
+  H(vid('record-subway','r-378'),138,2592,1004,564),I('r-380',138,3198,1004,668,{alt:'Billboard'}),
+  X('Socials',180,3908,250,'lbl',{c:'#2f0a19'}),
+  I('m-630',578,3897,360,721),I('r-383',612,4020,243,36),I('r-384',342,3997,236,485),I('r-385',353,4002,214,472),H(vid('record-insta','r-386','',false),618,4043,232,429),I('r-387',612,4446,238,73),
+  X('Merch',180,4570,250,'lbl',{c:'#2f0a19'}),
+  I('r-390',511,4631,769,548,{k:'hz'}),I('r-391',361,4897,561,561,{k:'hz'}),I('r-392',0,4775,559,559,{k:'hz'}),I('r-393',235,4618,560,560,{k:'hz'}),
+  H(vid('record-summary','r-396'),163,5435,953,536)
  ];
  return stage(hero,10,0,'hero')+lock({c:'#2f0a19',a:'#d6f04a',
   tag:'A 1960s record label, rebuilt for people who stream everything and still buy vinyl.',
-  meta:[['Project','Record Label Identity'],['Client','Paramount Records'],['Role','Creative director and brand designer'],['What I made','Research, visual identity, identity video, ad campaign, social, merch']],
+  meta:[['Project','Record Label Identity'],['Client','Paramount Records'],['Role','Creative director and brand designer'],['What I made','Research, visual identity, identity video, ad campaign, social, merch'],['Tools','Adobe Illustrator, Photoshop, After Effects']],
   p:['Paramount’s 1960s identity was bold, geometric and a little hypnotic. I dug into the era, its artists and its print work, and asked what that same confidence would look like today.',
      'I rebuilt the mark into a modular system that spins, stacks and repeats, held it to a tight red, black and white palette, and launched it with a contemporary campaign starring artists the label originally signed, like Ma Rainey, Jelly Roll Morton and Blind Lemon Jefferson.',
      'The campaign carries the label’s legacy into the present across subway posters, billboards, social and merch, and the client was thrilled with where it landed.']})+stage(it,90,1000);
@@ -437,7 +446,7 @@ function showVol(k){
  zVol=k;const v=VOLS[k],root=$('#zv');if(!root)return;
  document.querySelectorAll('.vt button').forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-selected',j===k)});
  $('#zcap').innerHTML=`<b>${v.name}</b> · ${v.sub} · ${v.pages} pages`;
- mountFlip(root,zSpreads(v.pages),n=>`sf/${v.n}/${String(n).padStart(2,'0')}.jpg`,n=>(v.untinted||[]).includes(n)?'':v.c);
+ mountFlip(root,zSpreads(v.pages).filter(sp=>!sp.some(n=>(v.skip||[]).includes(n))),n=>`sf/${v.n}/${String(n).padStart(2,'0')}.jpg`,n=>(v.untinted||[]).includes(n)?'':v.c);
 }
 function bindZines(){
  if(!$('#zv'))return;
@@ -454,9 +463,9 @@ P['southern-fruit']=()=>`${FLIPCSS}<style>
 .sf .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
 .sf .fr .c{opacity:0}.sf .fr button:hover,.sf .fr button:focus-visible{transform:translateY(-8px) rotate(-6deg)}.sf .fr button:hover .c,.sf .fr button:focus-visible .c{opacity:1}
 .sf .fr .hint{display:block;font:italic 300 16px "Inria Serif",serif;margin-top:14px}
-.sf .wide{max-width:1180px;margin:0 auto;padding:clamp(30px,5vw,60px) max(16px,4vw) 0}
+.sf .wide{max-width:none;margin:0 auto;padding:clamp(30px,5vw,60px) clamp(8px,1.2vw,18px) 0}
 .sf .wide img{width:100%;height:auto}
-.sf .sec{max-width:1180px;margin:0 auto;padding:clamp(50px,7vw,100px) max(16px,4vw) 0}
+.sf .sec{max-width:none;margin:0 auto;padding:clamp(50px,7vw,100px) clamp(8px,1.2vw,18px) 0}
 .sf .sec .lbl{font-size:clamp(30px,calc(48*var(--u)),48px);margin:0 0 20px}
 .sf .sec p.cap{font-size:18px;line-height:1.5;max-width:60ch;margin:0 0 26px}
 .sf .vt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1000px;margin:0 auto 26px}
@@ -476,10 +485,10 @@ P['southern-fruit']=()=>`${FLIPCSS}<style>
 @media(max-width:700px){.sf .top{padding-top:10px}.sf .top .ttl{font-size:40px}.sf .vt{grid-template-columns:repeat(2,minmax(0,1fr))}.sf .two{grid-template-columns:1fr}}
 </style><div class="sf">
 <section class="top"><h1 class="ttl" style="color:#4b1d6b">Southern Fruit</h1></section>
-<div class="wide"><img src="img/sf-covers.webp" alt="The four Southern Fruit zine covers in red, yellow, pink and blue"></div>
+<div class="wide"><img src="img/sf-fan.webp" alt="The four Southern Fruit zine covers in red, yellow, pink and blue" style="width:100%;height:auto;display:block"></div>
 ${lock({c:'#2a1210',a:'#4b1d6b',
  tag:'Pageants, rodeos, Mardi Gras, church on Sunday. The South taught queer kids how to perform long before anyone let them.',
- meta:[['Project','Southern Fruit'],['Role','Creator, researcher, editor, designer and developer'],['What I made','Four zines (20 to 32 pages each), 9 button designs in 8 colors, three stash boxes, a one-of-one stained glass cowboy boot, logo motion, and a designed and coded website']],
+ meta:[['Project','Southern Fruit'],['Role','Creator, researcher, editor, designer and developer'],['What I made','Four zines (20 to 32 pages each), 9 button designs in 8 colors, three stash boxes, a one-of-one stained glass cowboy boot, logo motion, and a designed and coded website'],['Tools','Adobe InDesign, Illustrator, Photoshop, After Effects, HTML, CSS, JavaScript']],
  p:['Queer Southerners love a home that doesn’t always love them back, and that love gets dismissed twice: once by a South that rejects them, and again by a North that calls Southern culture backward, tacky or embarrassing.',
     'Southern Fruit argues the opposite. The traditions Northerners sneer at, from pageants and rodeos to Mardi Gras, homecoming and church spectacle, run on the same excess, performance and chosen community that shape queer life. Staying attached to the South isn’t nostalgia or self-betrayal. It’s recognition.',
     'I made it a series of four zines, each with its own fruit and color: essay excerpts, survey feedback from queer Southerners, cultural comparisons, and a queer Southern history lesson. They’re hidden in stash boxes cut into thrifted cookbooks and a Bible, alongside buttons, a stained glass boot and an embroidered doily, so opening one feels like finding something tucked away at home.']})}
@@ -500,32 +509,74 @@ ${lock({c:'#2a1210',a:'#4b1d6b',
 
 const XCSS=`<style>
 .xp .top{max-width:1180px;margin:0 auto;padding:calc(184*var(--u)) 20px 0;text-align:center}.xp .top .ttl{margin:0 auto}
-.xp .hero{max-width:1180px;margin:0 auto;padding:clamp(30px,5vw,60px) max(16px,4vw) 0}.xp .hero img{width:100%;height:auto;display:block}
-.xp .sec{max-width:1180px;margin:0 auto;padding:clamp(50px,7vw,100px) max(16px,4vw) 0}
+.xp .hero{max-width:none;margin:0 auto;padding:clamp(30px,5vw,60px) clamp(8px,1.2vw,18px) 0}.xp .hero img{width:100%;height:auto;display:block}
+.xp .sec{max-width:none;margin:0 auto;padding:clamp(50px,7vw,100px) clamp(8px,1.2vw,18px) 0}
 .xp .sec .lbl{font-size:clamp(30px,calc(48*var(--u)),48px);margin:0 0 22px;color:var(--xa)}
-.xp .gr{display:grid;gap:18px}.xp .gr.c1{grid-template-columns:repeat(2,minmax(0,1fr))}.xp .gr.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.xp .gr img{width:100%;height:auto;display:block}.gr.nw{max-width:560px}.gr.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}@media(max-width:700px){.gr.c5{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.xp .vw{position:relative;aspect-ratio:16/9;max-width:1000px;margin:0 auto}
+.xp .bv .pg,.xp .bv .fa,.xp .bv .ba{background:#fff;box-shadow:0 14px 26px -22px rgba(0,0,0,.3)}.xp .bv .pg.e{box-shadow:none}.xp .bv .pL::after,.xp .bv .ba::after{background:linear-gradient(90deg,transparent 93%,rgba(0,0,0,.07))}.xp .bv .pR::after,.xp .bv .fa::after{background:linear-gradient(270deg,transparent 93%,rgba(0,0,0,.07))}
+.xp .yrs .yt{display:flex;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto 28px;border-bottom:1px solid currentColor;padding-bottom:12px}.xp .yrs .yt button{background:none;border:0;color:inherit;font:400 clamp(18px,2vw,26px)/1 "Work Sans",sans-serif;opacity:.5;padding:8px 4px;transition:opacity .2s,color .2s}.xp .yrs .yt button:hover{opacity:1}.xp .yrs .yt button.on{opacity:1;color:var(--xa)}.xp .yrs .yp{display:grid;gap:14px;animation:yfade .5s ease}.xp .yrs .yp.two{grid-template-columns:1fr 1fr}.xp .yrs .yp[hidden]{display:none}.xp .yrs .yp img{width:100%;display:block;max-height:88vh;object-fit:contain}@keyframes yfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:700px){.xp .yrs .yp.two{grid-template-columns:1fr}}
+.xp .lsn{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.xp .lsn .play{width:72px;height:72px;border:0;background:none;color:var(--xa);padding:0;transition:transform .2s}.xp .lsn .play:hover{transform:scale(1.08)}.xp .lsn .play svg{width:100%;height:100%;fill:currentColor}.xp .lsn b{display:block;font-size:24px}.xp .lsn span{display:block;margin:2px 0 6px;opacity:.8}.xp .lsn a{color:inherit}.xp .lsn iframe{width:100%;max-width:640px;height:152px;border:0;border-radius:12px}
+.xp .gr.mz{display:block;columns:4;column-gap:12px}.xp .gr.mz img{display:block;width:100%;margin:0 0 12px;break-inside:avoid}@media(max-width:700px){.xp .gr.mz{columns:2}}
+.xp .gr{display:grid;gap:clamp(8px,1vw,14px)}.xp .gr.c1{grid-template-columns:repeat(2,minmax(0,1fr))}.xp .gr.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xp .gr img{width:100%;height:auto;display:block}.gr.nw{max-width:760px}
+.xp .jg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);align-items:start}
+.xp .jg figure{margin:0}.xp .jg img{width:100%;height:auto;display:block}
+.xp .jg figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font:400 13px "Work Sans",sans-serif;opacity:.85}
+@media(max-width:800px){.xp .jg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.xp .hero[style]{margin:0 auto}.xp .hero[style] img{width:100%}
+.xp .gr.ink{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(30px,6vw,90px)}.xp .gr.ink img{width:auto;height:clamp(110px,16vw,230px)}
+.xp .cr{margin:14px 0 0;font:italic 15px/1.4 "Inria Serif",serif;opacity:.75}
+.xp .emb{aspect-ratio:16/8;padding-left:0;padding-right:0}.xp .emb iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.xp .ph{text-align:center}.phone{width:min(340px,78vw);aspect-ratio:9/19.3;margin:0 auto;background:#111;border-radius:52px;padding:12px;box-shadow:0 40px 70px -30px rgba(0,0,0,.7),inset 0 0 0 2px #333;position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:92px;height:26px;margin-left:-46px;background:#111;border-radius:20px;z-index:2}
+.phone .scr{height:100%;border-radius:40px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;cursor:pointer;background:#2b2e8f}.phone .scr::-webkit-scrollbar{display:none}
+.phone .scr img{width:100%;display:block;transition:opacity .16s}
+.pnav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;margin:26px 0 0}.pnav button{background:none;border:0;padding:8px 0;color:inherit;font:700 16px "Work Sans",sans-serif;cursor:pointer;border-bottom:2px solid transparent}.pnav button.on{border-color:currentColor}
+.laps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(30px,4vw,60px)}
+.lap{margin:0}.lap .lid{background:#1b1b1b;border-radius:18px 18px 0 0;padding:16px 16px 22px;box-shadow:inset 0 0 0 2px #333}
+.lap .lsc{aspect-ratio:16/10;background:#000;overflow:hidden}.lap iframe{width:100%;height:100%;border:0;display:block}
+.lap .base{height:16px;background:linear-gradient(#d9d9d9,#a9a9a9);border-radius:0 0 22px 22px;margin:0 -5%;position:relative}.lap .base::before{content:"";position:absolute;left:42%;right:42%;top:0;height:6px;background:#8a8a8a;border-radius:0 0 8px 8px}
+.lap figcaption{margin-top:16px;text-align:center;font:italic 18px "Inria Serif",serif}
+.ig{width:min(460px,92vw);margin:0 auto;background:#fff;color:#111;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);font:14px/1.3 -apple-system,"Helvetica Neue",Arial,sans-serif}
+.ig .igh{display:flex;align-items:center;gap:10px;padding:10px 12px}.ig .av{width:32px;height:32px;border-radius:50%;background:#0000ff;color:#fff;display:grid;place-items:center;font:600 15px/1 "Work Sans",sans-serif}.ig .dots{margin-left:auto;letter-spacing:1px;font-size:10px}
+.ig .igm{aspect-ratio:4/5;background:#0000ff}.ig .igm svg{width:100%;height:100%;display:block}
+.ig .igm .gl{transform-box:fill-box;transform-origin:50% 100%;animation:grow 4.5s cubic-bezier(.65,0,.35,1) infinite}
+.ig .igm .gt{transform-box:fill-box;transform-origin:50% 0;animation:grow 4.5s cubic-bezier(.65,0,.35,1) infinite .15s}
+@keyframes grow{0%,12%{transform:scaleY(0)}45%,78%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.ig .iga{display:flex;gap:14px;padding:10px 12px 4px}.ig .iga svg{width:24px;height:24px;fill:none;stroke:#111;stroke-width:1.8;stroke-linejoin:round}.ig .iga .bm{margin-left:auto}
+.ig .igc{margin:4px 12px 14px}
+.top{position:relative}.bird{position:absolute;top:30%;left:0;width:clamp(70px,8vw,110px);animation:fly 11s linear infinite;pointer-events:none;z-index:3}
+.bird .wl,.bird .wr{transform-box:fill-box;transform-origin:bottom;animation:flap .5s ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(-15vw,30px) rotate(-4deg)}50%{transform:translate(50vw,-20px) rotate(3deg)}100%{transform:translate(110vw,20px) rotate(-3deg)}}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
+@media(prefers-reduced-motion:reduce){.bird,.bird path,.ig .igm path{animation:none!important;transform:none!important}}.gr.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}@media(max-width:700px){.gr.c5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.xp .vw{position:relative;aspect-ratio:16/9;max-width:1600px;margin:0 auto}
 .xp .lks{display:flex;flex-wrap:wrap;gap:12px 32px}
 .xp .lks a{display:inline-flex;align-items:center;min-height:44px;color:var(--xc);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font:700 18px "Work Sans",sans-serif}
 .xp .lks a:hover{color:var(--xa)}
 .xp .bv{color:var(--xc)}
 @media(max-width:700px){.xp .top{padding-top:10px}.xp .top .ttl{font-size:40px}.xp .gr.c1,.xp .gr.c3{grid-template-columns:1fr}}
 </style>`;
-const xi=p=>`<img src="img/p/${p.includes('.')?p:p+'.webp'}" alt="" loading="lazy">`;
+const xi=p=>`<img src="${/^https?:/.test(p)?p:'img/p/'+(p.includes('.')?p:p+'.webp')}" alt="" loading="lazy"${/^https?:/.test(p)?' referrerpolicy="no-referrer"':''}>`;
 function xpage(k){
  const v=XP[k];
  return `${FLIPCSS}${XCSS}<div class="xp" style="--xc:${v.c};--xa:${v.a}">
-<section class="top"><h1 class="ttl" style="color:${v.a}">${v.title}</h1></section>
-<div class="hero">${xi(v.hero||v.card)}</div>
-${lock({c:v.c,a:v.a,tag:v.tag,meta:v.meta,p:v.p})}
-${v.flip?`<section class="sec"><p class="lbl">${v.flip.label}</p>${flipMarkup('xf','The '+v.flip.label.toLowerCase(),'nt')}</section>`:''}
-${v.vtop?VID(v):''}${(v.sec||[]).map(([lbl,ims,cols])=>`<section class="sec">${lbl?`<p class="lbl">${lbl}</p>`:''}<div class="gr ${cols===1?'c1':cols===3?'c3':cols===2?'nw':cols===5?'c5':''}">${ims.map(xi).join('')}</div></section>`).join('')}
+<section class="top">${v.bird?BIRD:''}<h1 class="ttl" style="color:${v.a}">${v.title}</h1></section>
+${v.socialFirst?SOCIAL(v):''}${v.embed?`<div class="hero emb"><iframe src="${v.embed}" title="${v.title} live" loading="lazy"></iframe></div>`:(v.hero===''?'':`<div class="hero"${v.heroW?` style="max-width:${v.heroW}px"`:''}>${xi(v.hero||v.card)}</div>`)}
+${v.phone?PHONE(v):''}${v.social&&!v.socialFirst?SOCIAL(v):''}
+${lock({c:v.c,a:v.a,tag:v.tag,meta:v.meta,p:v.p,all:!!v.photos})}${v.photos?`<section class="sec"><div class="jg">${v.photos.map(p=>`<figure><img src="${p[2]}" alt="${p[0]}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><figcaption><span>${p[0]}</span><span>${p[1]}</span></figcaption></figure>`).join('')}</div></section>`:''}
+${v.listen?`<section class="sec"><p class="lbl">Listen</p><div class="lsn"><button type="button" class="play" data-sp="${v.listen}" aria-label="Play Songbird by Elizabeth Moen"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><div><b>Songbird</b><span>Elizabeth Moen</span><a href="https://open.spotify.com/track/${v.listen}" target="_blank" rel="noopener">Listen on Spotify ↗</a></div></div></section>`:''}${v.flip?`<section class="sec"${v.flip.ar?` style="--ar:${v.flip.ar}"`:''}><p class="lbl">${v.flip.label}</p>${flipMarkup('xf','The '+v.flip.label.toLowerCase(),'nt')}</section>`:''}
+${v.years?`<section class="sec yrs"><div class="yt" role="tablist" aria-label="Choose a year">${v.years.map((y,k)=>`<button type="button" role="tab" data-yr="${k}" aria-selected="${k===v.years.length-1}"${k===v.years.length-1?' class="on"':''}>${y[0]}</button>`).join('')}</div>${v.years.map((y,k)=>`<div class="yp${y[1].length>1?' two':''}" data-yp="${k}"${k===v.years.length-1?'':' hidden'}>${y[1].map(xi).join('')}</div>`).join('')}</section>`:''}${v.vtop?VID(v):''}${(v.sec||[]).map(([lbl,ims,cols,cap])=>`<section class="sec">${lbl?`<p class="lbl">${lbl}</p>`:''}<div class="gr ${cols===1?'c1':cols===3?'c3':cols===2?'nw':cols===5?'c5':cols===4?'ink':cols===6?'mz':''}">${ims.map(xi).join('')}</div>${cap?`<p class="cr">${cap}</p>`:''}</section>`).join('')}${v.sites?SITES(v):''}
 ${v.vtop?'':VID(v)}${v.links?`<section class="sec"><div class="lks">${v.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} →</a>`).join('')}</div></section>`:''}
 </div>`;
 }
+const PHONE=v=>`<section class="sec ph"><div class="phone"><div class="scr" id="kscr"><img src="img/p/koji/app/${v.phone[0]}.webp" alt="Koji app screen"></div></div><div class="pnav">${v.phone.map((p,i)=>`<button type="button" data-p="${p}" class="${i?'':'on'}">${{home:'Home',claire:'My profile',lola:'Match',chat:'Chat',event:'Event'}[p]||p}</button>`).join('')}</div><p class="cr">Tap the screen or the labels to explore. Scroll inside the phone.</p></section>`;
+const SITES=v=>`<section class="sec"><p class="lbl">The websites</p><div class="laps">${v.sites.map(([l,id])=>`<figure class="lap"><div class="lid"><div class="lsc"><iframe src="https://codepen.io/Clairegilb/embed/${id}?default-tab=result&editable=false&theme-id=dark" title="${l}" loading="lazy" allowfullscreen></iframe></div></div><div class="base"></div><figcaption>${l}</figcaption></figure>`).join('')}</div></section>`;
+const SOCIAL=v=>`<section class="sec"><p class="lbl">Instagram post</p><div class="ig"><div class="igh"><span class="av">c</span><b>claire gilbreath</b><span class="dots">•••</span></div><div class="igm"><svg viewBox="-30 -160 1600 2000" preserveAspectRatio="xMidYMid meet"><rect x="-30" y="-160" width="1600" height="2000" fill="#0000ff"/><g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="square"><path d="M264 695.425C110.027 651.219 77.4163 892.147 264 877.344"/><path d="M272 905L288.687 842.48L331.5 683L374.313 842.48L391 905"/><path d="M374 842H288"/><path d="M401 674V905"/><path d="M417.783 674.659L417.783 904.623"/><path d="M417.878 824.979C421.886 830.717 430.671 844.622 455.693 869.699C485.237 899.308 504.56 904.634 504.56 904.634"/><path d="M419 674C471.699 677.702 541.197 772.884 419 824"/><path d="M512 842H580"/><path d="M579.748 677H512L512 830.91V904H585"/><path d="M751.423 875.613C855.196 877.068 804.039 744.973 751.423 798.721C707.266 843.828 807.916 852.47 784.655 803.127"/><path d="M767 692.453C614.23 648.013 581.874 890.223 767 875.34"/><path d="M837 674V904"/><path d="M857.376 674.157L857.376 900.632L931.645 900.632"/><path d="M894.779 669.878L896.566 908.045"/><path d="M896 673C955.673 677.244 1034.37 786.387 896 845"/><path d="M896 844.273C945.199 839.679 1015.95 894.413 896 905"/><path d="M980.86 673.778L980.86 903.741"/><path d="M980.955 824.098C984.963 829.835 993.748 843.741 1018.77 868.817C1048.31 898.426 1067.64 903.753 1067.64 903.753"/><path d="M982 674C1034.7 677.702 1104.2 772.884 982 824"/><path d="M1075 841H1143"/><path d="M1114 904L1130.83 841.48L1174 682L1217.17 841.48L1234 904"/><path d="M1142.75 676H1075L1075 829.91V903H1148"/><path d="M1217 841H1131"/><path d="M1326 674V850.323V903"/><path d="M1326.82 840.446L1385.72 840.312L1385.72 672.192L1385.72 903.399"/><path d="M233.53 674V900.782H307.799"/><path d="M1231 676H1302M1266.5 676V903"/><path class="gl" d="M233.53 676V365.5"/><path class="gt" d="M1266.5 901V1315"/></g></svg></div><div class="iga"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.4-4A8 8 0 1120 11.5z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4L3 11l7 2 2 7z"/></svg><svg class="bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><p class="igc"><b>claire gilbreath</b> drawn line by line.</p></div></section>`;
+const BIRD=`<svg class="bird" viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="#2f0a19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="wl" d="M54 32c-8-14-22-20-36-16 9 3 16 9 20 18"/><path class="wr" d="M60 31c4-15 15-24 30-24-7 6-12 14-14 24"/><path d="M38 34c8 6 22 7 34 2 5-2 9-6 12-9 3 0 6 1 8 3-3 0-5 1-6 3-6 9-22 13-36 9-5-1-9-4-12-8z"/><path d="M90 30l6-1"/><circle cx="87" cy="28.5" r=".8" fill="#2f0a19"/><path d="M38 34l-10 3 7 2-9 5"/></g></svg>`;
 const VID=v=>v.vid?`<section class="sec"><p class="lbl">${v.vid[0]}</p><div class="vw">${vid(v.vid[1],'','',!!v.vid[2])}</div></section>`:'';
-function bindXP(){const el=$('#xf');if(!el)return;const v=XP[cur];if(!v||!v.flip)return;mountFlip(el,zSpreads(v.flip.n),n=>`img/p/${v.flip.dir}/${String(n).padStart(2,'0')}.webp`)}
+function bindXP(){const v=XP[cur];if(!v)return;
+ const ks=$('#kscr');if(ks&&v.phone){const btns=[...document.querySelectorAll('.pnav button')];let i=0;const go=n=>{i=(n+v.phone.length)%v.phone.length;const im=ks.querySelector('img');im.style.opacity=0;setTimeout(()=>{im.src=`img/p/koji/app/${v.phone[i]}.webp`;ks.scrollTop=0;im.style.opacity=1},160);btns.forEach((b,j)=>b.classList.toggle('on',j===i))};btns.forEach((b,j)=>b.onclick=()=>go(j));ks.onclick=()=>go(i+1)}
+ document.querySelectorAll('.yrs .yt button').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.yr,sc=bt.closest('.yrs');sc.querySelectorAll('.yt button').forEach(x=>{x.classList.toggle('on',x===bt);x.setAttribute('aria-selected',x===bt)});sc.querySelectorAll('.yp').forEach(p=>p.hidden=p.dataset.yp!==k)});const pb=document.querySelector('.lsn .play');if(pb)pb.onclick=()=>{const w=pb.parentNode;w.innerHTML=`<iframe src="https://open.spotify.com/embed/track/${pb.dataset.sp}?autoplay=1" allow="autoplay; encrypted-media" title="Songbird by Elizabeth Moen on Spotify"></iframe><a href="https://open.spotify.com/track/${pb.dataset.sp}" target="_blank" rel="noopener">Listen on Spotify ↗</a>`};const el=$('#xf');if(!el||!v.flip)return;mountFlip(el,zSpreads(v.flip.n),n=>`img/p/${v.flip.dir}/${String(n).padStart(2,'0')}.webp`)}
 Object.keys(XP).forEach(k=>{P[k]=()=>xpage(k)});
 
 P.about=()=>`<style>
@@ -543,7 +594,7 @@ P.about=()=>`<style>
 `I went to Baylor University where I studied Communication and Film. I still take hundreds and hundreds of photos and go to the movies weekly. Following graduation, I moved to Seattle, where I worked as a Sales Representative at Amazon Web Services. With the flexibility of working remotely, I began traveling the world—from small, but stunning, local Washington hiking trips to Madeira, Maastricht, or Mallorca—and photographed my journeys.`,
 `After five years at AWS, I wanted to stay true to myself and what I had always known was my interest–creating beautiful things and creating meaning in my own life. I applied to my dream school, The New School, in my dream city, New York City, on a whim. When I received the acceptance letter, there was no other option than to uproot my whole life and chase my dreams.`,
 `In New York I met an 85 year old artist named Frank Regan outside my childhood friend’s apartment stoop. In his small Greenpoint apartment I couldn’t help but notice the gorgeous painted canvas rolls thumbtacked to the walls—we counted 180 paintings. With no gallery experience, I began emailing and calling local galleries, and with the help of my friend Charlie we got a hit at Urbane Arts Society. I art directed a website, zine, and posters for the show, <i>Portals</i>. It was Frank’s final outing before he passed in October, and I will never forget everything I learned from him.`,
-`As a queer person, I am especially interested in identity, community, and the spaces people create to express themselves and connect with one another. I am drawn to big ideas and the challenge of bringing them to life—making something unexpected that people haven’t seen before, something that makes people feel something or want to talk about it afterward.`,
+`I am especially interested in identity, community, and the spaces people create to express themselves and connect with one another. I am drawn to big ideas and the challenge of bringing them to life—making something unexpected that people haven’t seen before, something that makes people feel something or want to talk about it afterward.`,
 `I do my best work around people who challenge me, bring different perspectives, and are excited to make something together. As a twin and one of four girls, I am used to standing up for what I want, collaborating, and fighting to stand out. I see a future at an ad agency working on beautiful campaigns—a lipgloss brand or the new A24 film title sequence—making work that people remember, talk about, or experience in a new way.`
 ].map(p=>`<p>${p}</p>`).join('')}</div></section>${contactBlock()}`;
 
@@ -563,7 +614,7 @@ const contactBlock=()=>`<style>
 <dt>Email:</dt><dd><a href="mailto:gilbreathclaire@gmail.com">gilbreathclaire@gmail.com</a></dd>
 <dt>Phone:</dt><dd><a href="tel:+17134449175">713-444-9175</a></dd>
 <dt>Linkedin:</dt><dd><a href="https://www.linkedin.com/in/clairegilbreath" target="_blank" rel="noopener">clairegilbreath</a></dd>
-<dt>Instagram:</dt><dd><a href="https://www.instagram.com/clairegilbreathcreative" target="_blank" rel="noopener">clairegilbreathcreative</a></dd></dl></section></div>`;
+<dt>Instagram:</dt><dd><a href="https://www.instagram.com/clairegilbreathcreative" target="_blank" rel="noopener">Follow along ↗</a></dd></dl></section></div>`;
 
 /* ---------- header, footer ---------- */
 const NAV=['work','about'],LAB={work:'Work',about:'About'};
@@ -575,18 +626,28 @@ function header(r){
 }
 function footer(r){
  const i=PROJ.indexOf(r),next=i>-1?PROJ[(i+1)%PROJ.length]:null;
- $('#ft').innerHTML=`<div class="in"><div class="wm">claire</div><nav aria-label="Footer">${next?`<a href="#${next}">Next: ${NAMES[next]} →</a>`:''}<a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a></nav><div class="ct"><a href="mailto:gilbreathclaire@gmail.com">gilbreathclaire@gmail.com</a><br><a href="tel:+17134449175">713-444-9175</a></div><div class="cr"><span>New York City designer with a love of all things beautiful</span><span>site designed and coded by claire gilbreath</span></div></div>`;
+ $('#ft').innerHTML=`<div class="in"><div class="wm">claire</div><nav aria-label="Footer">${next?`<a href="#${next}">Next: ${NAMES[next]} →</a>`:''}<a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a></nav><div class="ct"><a href="mailto:gilbreathclaire@gmail.com">gilbreathclaire@gmail.com</a><br><a href="tel:+17134449175">713-444-9175</a><br><a href="https://www.instagram.com/clairegilbreathcreative" target="_blank" rel="noopener">Instagram</a></div><div class="cr"><span>New York City designer with a love of all things beautiful</span><span>site designed and coded by claire gilbreath</span></div></div>`;
 }
 
 /* ---------- animations ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function nameIntro(){
  const a=$('.logo');if(!a||RM)return;
- const sp=[...a.children],o=[0,.08,.2,.3,.42,.5,.58,.66,.8,.9,1];
- const ls=[-.15,-.15,-.15,.3,.3,-.15,-.15,-.02,-.02,-.15,-.15],wt=[600,600,600,500,500,600,600,600,600,640,640];
- a.animate(o.map((f,i)=>({offset:f,easing:'cubic-bezier(.65,0,.35,1)',letterSpacing:ls[i]+'em',fontWeight:wt[i],opacity:i?1:0,transform:i?'none':'translateY(-30px)'})),{duration:3400,fill:'backwards'});
- const D={x:[-.22,0,0,.06,.02,.12],y:[0,-.2,-.05,.13,.29,0]};
- sp.forEach((s,j)=>{s.animate(o.map((f,i)=>({offset:f,easing:i===6?'cubic-bezier(.3,1.6,.5,1)':'cubic-bezier(.65,0,.35,1)',transform:(i===7||i===8)?`translate(${D.x[j]}em,${D.y[j]}em)`:'none'})),{duration:3400})});
+ const sp=[...a.children],T=-.065,W=.24,E='cubic-bezier(.45,0,.2,1)';
+ /* boards: tight -> spaced -> tight -> letters bounce -> settled */
+ a.animate([
+  {offset:0,opacity:0,letterSpacing:T+'em',transform:'translateY(-18px)',easing:'cubic-bezier(.2,.8,.2,1)'},
+  {offset:.14,opacity:1,letterSpacing:T+'em',transform:'none',easing:E},
+  {offset:.24,letterSpacing:T+'em',easing:E},
+  {offset:.44,letterSpacing:W+'em',easing:E},
+  {offset:.54,letterSpacing:W+'em',easing:E},
+  {offset:.72,letterSpacing:T+'em'},
+  {offset:1,letterSpacing:T+'em'}],{duration:3200,fill:'backwards'});
+ sp.forEach((s,j)=>s.animate([
+  {transform:'none',easing:'cubic-bezier(.33,0,.2,1)'},
+  {transform:'translateY(-.2em)',offset:.4,easing:'cubic-bezier(.5,0,.6,1)'},
+  {transform:'translateY(.03em)',offset:.78,easing:'ease-out'},
+  {transform:'none'}],{duration:620,delay:2250+j*75,fill:'backwards'}));
 }
 function collageIntro(){
  if(RM)return;
